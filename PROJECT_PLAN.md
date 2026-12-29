@@ -1,53 +1,22 @@
 # Project plan
 
-## Phase 1. Business understanding, data understanding, KPIs, and EDA
+| Phase | Objective | Acceptance check | Status |
+|---|---|---|---|
+| 1. Business and data understanding | Define the decision, the sources, and the KPIs | KEV repaired, grain and joins verified | COMPLETED |
+| 2. Exploratory analysis | Test whether severity is a good proxy for exploitation | Results recomputed from the source files | COMPLETED |
+| 3. Classification experiment | Rank KEV CVEs from public characteristics | Compared with CVSS, constant prevalence, and EPSS | COMPLETED |
+| 4. Robustness study | Explain where the model's ranking comes from | Ablation, cohorts, and importance documented | COMPLETED |
+| 5. Risk screening | Turn public signals into a review order | Queue counts and overlaps verified | COMPLETED |
+| 6. Dashboard and risk register | Support analyst and leadership decisions | Browser tests pass | COMPLETED |
+| 7. Audit and portfolio release | Make the project credible and reproducible | Audit issues corrected or listed for the owner | COMPLETED |
 
-Objective: help a security analyst understand the public vulnerability landscape and compare prioritization signals.
+Publication to the live site waits for the owner's approval.
 
-Status: COMPLETED
+## Optional later phases
 
-Tasks:
+These are extensions, not missing parts of the release.
 
-1. Business understanding and glossary. COMPLETED
-2. Dataset inspection and data quality assessment. COMPLETED
-3. KPI framework. COMPLETED
-4. Confirm analytical approach and KEV repair. COMPLETED
-5. Exploratory data analysis notebook. COMPLETED
-6. Phase 1 findings and next-phase recommendations. COMPLETED
-
-## Phase 2. Experiment A classification
-
-Objective: study whether public vulnerability characteristics can rank CVEs that appear in the official CISA KEV catalog.
-
-Status: COMPLETED
-
-Tasks:
-
-1. Approve Experiment A methodology. COMPLETED
-2. Write modeling methodology and feature dictionary. COMPLETED
-3. Build features, leakage checks, stratified split, and ranking baselines. COMPLETED
-4. Review validation baselines. COMPLETED
-5. Train and compare original-distribution and class-weighted models. COMPLETED
-6. Final test comparison, explainability, and selected model artifact. COMPLETED
-
-## Phase 3. Experiment A robustness
-
-Objective: test whether the Phase 2 ranking depends on technical vulnerability characteristics or mainly on historical exposure time.
-
-Status: COMPLETED
-
-Tasks:
-
-1. Audit the saved Phase 2 experiment. COMPLETED
-2. Measure temporal confounding on development rows. COMPLETED
-3. Run feature ablation with identical development folds. COMPLETED
-4. Compare publication cohorts, importance, and ranking errors. COMPLETED
-5. Tune, calibrate, and compare investigation queues. COMPLETED
-6. Retain a technical model and document limitations. COMPLETED
-
-## Later phases, not started
-
-- Decision support views. First HTML dashboard built, review pending
-- Risk management screening notebook executed, review pending
-- AI security analyst grounded in validated tools
-- Experiment B future KEV prediction, after point-in-time inputs exist
+- Point-in-time KEV prediction. It needs historical EPSS, CVSS, and CWE values.
+- Asset inventory matching. It needs company data.
+- Daily snapshots.
+- AI-assisted investigation based on validated results.

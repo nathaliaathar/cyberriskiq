@@ -1,79 +1,51 @@
 # Project status
 
-Phase: Experiment A model robustness  
-Status: COMPLETED  
+**Portfolio release. Status: COMPLETED on the `portfolio-release` branch.** Publication waits for the owner's approval.
 Last updated: 29 December 2026
 
-## Completed
+## Conclusion
 
-- Inspected the local Kaggle snapshot, version 329
-- Documented business problem, stakeholders, and glossary
-- Documented schema, grain, joins, and data quality issues
-- Defined intelligence KPIs and excluded operational KPIs that the data cannot support
-- Added the official CISA KEV catalog as a separate raw source
-- Executed `notebooks/01-EDA.ipynb` with 0 errors
-- Saved EDA figures under `reports/figures/`
-- Approved Experiment A methodology for retrospective KEV membership
-- Wrote `docs/modeling_methodology.md` and `docs/feature_dictionary.md`
-- Rebuilt and executed `notebooks/02-Classification.ipynb` with classification EDA, trial models, and the final model, with 0 errors
-- Saved `models/selected_model.joblib`
-- Executed `notebooks/03-Model-Robustness.ipynb` with 0 errors
-- Wrote `docs/model_robustness_methodology.md` and `docs/model_limitations.md`
-- Saved `models/robust_selected_model.joblib`
-- Built `dashboard/CyberRiskIQ_dashboard.html` from project data with `dashboard/build_dashboard.py`
-- Added the Risk Management Tracker tab to the dashboard, with an editable example risk register. Review pending
-- Executed `notebooks/04-Risk-Management.ipynb` with 0 errors and saved `reports/risk_attention_queue.csv`
-- Redesigned the dashboard into executive, intelligence, model, and administration pages. Watchlist definition aligned. Review pending
-- Fixed dashboard event binding so risk filters, register export, and the risk drawer attach after the page elements exist
+> Technical vulnerability characteristics contain meaningful information associated with known exploitation. However, the current EPSS score demonstrates stronger retrospective ranking performance than the custom Random Forest models. Although the custom models outperform a CVSS-only ranking and the constant-prevalence baseline, the study does not demonstrate incremental operational value over EPSS. Consequently, the recommended investigation strategy retains CISA KEV and EPSS as the primary exploitation-related signals, with CVSS providing technical severity context. The custom Random Forest is retained as a research and explainability benchmark rather than deployed as an unvalidated operational risk score.
 
-## Key EDA results
+## Recommendation
 
-- Scored population: 416,489 unique CVEs. The corpus is a support table for CWE, CPE, and description, not a second analysis population
-- High or Critical: 208,186 CVEs, 49.99%
-- Official KEV: 1,870 CVEs, 0.45%
-- EPSS median: 0.00628
-- Top-1,000 CVSS and EPSS overlap: 95 CVEs
+Review CISA KEV first, then CVEs with an EPSS of at least 10%. Use CVSS as context. Confirm the affected product is in use before opening a risk.
 
-## Key classification results
+## Completed work
 
-Validation set: 83,298 CVEs, 374 official KEV CVEs. Selected model: original-distribution random forest.
+| Area | Result |
+|---|---|
+| Data | 416,489 scored CVEs. KEV flag rebuilt from the official CISA catalog |
+| Analysis | Severity, EPSS, and KEV compared in notebook 01 |
+| Model | Classification and robustness studies in notebooks 02 and 03 |
+| Screening | Likelihood and impact zones in notebook 04 |
+| Product | Offline dashboard with investigation queues and a risk register |
+| Quality | Full audit, automated tests, and reproducible charts and screenshots |
 
-- Validation Average Precision: 0.17343
-- Train Average Precision: 0.28372
-- Test Average Precision: 0.19882
-- Test Recall@1000: 0.36364; KEV captured in top 1,000: 136
-- Test CVSS-only KEV captured in top 1,000: 2
-- Test current EPSS descriptive KEV captured in top 1,000: 215
+## Dashboard functions
 
-## Key robustness results
+- Executive overview, recent activity, and vulnerability landscape
+- Watchlist, Investigation List, and Screening Queue with filters and CSV export
+- Model performance on two separate evaluation populations, and full-model explainability
+- Risk register with inherent and residual scores, deadlines, acceptance review, and CSV export
 
-Development set: 333,191 CVEs, 1,496 official KEV CVEs. Five stratified folds. Historical test kept as a benchmark only.
+## Known limitations
 
-- Mean CV Average Precision, full model: 0.16794
-- Mean CV Average Precision, technical model: 0.04710
-- Mean CV Average Precision, CVSS only: 0.01773
-- Mean CV Average Precision, temporal only: 0.01675
-- Full-model cohort Average Precision: 0.67789 on 1988-2014, 0.03084 on 2025-2026
-- Development top-1,000 KEV capture: full model 262, technical model 84, CVSS 0, current EPSS 502
-- Retained model: technical random forest
-- Historical test benchmark for the retained model: Average Precision 0.05495, 90 KEV CVEs in the top 1,000
+- Public data only. No asset inventory, exposure, or company impact
+- Retrospective KEV membership, not a forecast
+- The historical test set was already inspected
+- Both models are weak on recent CVEs
+- One snapshot, so changes over time are not measured
+- The register is stored in one browser and is not shared between users
 
-## Key risk-management results
+## Owner decisions
 
-Placed population: 416,207 CVEs with EPSS or KEV. 282 CVEs have no EPSS and are not KEV.
+- Choose a software license. `LICENSE` is empty
+- Decide whether to delete the unused copies in `reports/images/`
 
-- First-pass queue: 18,176 CVEs, 4.4% of placed CVEs
-- Queue order: 366 ransomware KEV, 1,504 other KEV, 15,480 network Critical-zone, 826 other Critical-zone
-- High or Critical severity outside the Critical zone: 190,820 of 208,067, 91.7%
-- Critical-zone CVEs missing from the dashboard watchlist: 3,873
-- Top 1,000 KEV capture: CVSS 72, risk score 468, EPSS 568
+## Optional enhancements
 
-## Next step
-
-Review the technical model, the recent-cohort drop, and the EPSS comparison. Experiment B and asset matching remain later work.
-
-## Out of scope for this phase
-
-- AI agent
-- Databricks or application development
-- Experiment B future KEV prediction
+- Point-in-time KEV prediction
+- Asset inventory matching
+- Daily snapshots
+- AI-assisted investigation based on validated results

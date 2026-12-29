@@ -1,210 +1,212 @@
-# CyberRiskIQ — Vulnerability Intelligence for Remediation Priority
+# CyberRiskIQ
 
-Published dashboard: https://nathaliaathar.github.io/cyberriskiq/
+**Vulnerability Intelligence & Risk Management**
 
-Security teams cannot remediate every published vulnerability. This project builds a public vulnerability intelligence view that helps analysts understand the CVE landscape and compare prioritization rules based on severity, exploitation likelihood, and confirmed exploitation.
+A decision-support project that shows security teams which published vulnerabilities to investigate first, and what evidence supports that order.
 
-The current phase is Experiment A robustness: feature ablation, cross-validation, and explainability for retrospective official KEV membership. An offline HTML dashboard presents the results. An AI security analyst remains a later phase.
+[Live Dashboard](https://nathaliaathar.github.io/cyberriskiq/) | [Technical Documentation](#technical-documentation-and-reproducibility) | [Notebooks](notebooks)
 
-## Business problem
+![Executive overview page of the CyberRiskIQ dashboard, with the conclusion, the recommended investigation order, and headline counts](reports/screenshots/overview.png)
 
-Public catalogs publish far more CVEs than a security team can handle at once. CVSS severity is widely used to sort that queue, but severity does not say whether attackers are likely to exploit a vulnerability, or whether exploitation has already been confirmed. A team that patches only by CVSS can spend scarce effort on severe-looking CVEs while missing vulnerabilities with stronger exploitation signals.
+## Executive Summary
 
-CyberRiskIQ is designed to support one decision:
+**How can security teams prioritize vulnerability investigations when analyst capacity is limited and technical severity alone is insufficient?**
 
-**Which published vulnerabilities should a security analyst investigate first, and what evidence supports that order?**
+Start with confirmed exploitation (CISA KEV), then likely exploitation (EPSS), and use CVSS as severity context. A machine learning experiment tested whether a custom model could improve on that order.
 
-## What this project can and cannot decide
+> Technical vulnerability characteristics contain meaningful information associated with known exploitation. However, the current EPSS score demonstrates stronger retrospective ranking performance than the custom Random Forest models. Although the custom models outperform a CVSS-only ranking and the constant-prevalence baseline, the study does not demonstrate incremental operational value over EPSS. Consequently, the recommended investigation strategy retains CISA KEV and EPSS as the primary exploitation-related signals, with CVSS providing technical severity context. The custom Random Forest is retained as a research and explainability benchmark rather than deployed as an unvalidated operational risk score.
 
-This project can:
+## Key Findings
 
-- Describe the public CVE landscape
-- Compare CVSS, EPSS, and CISA KEV as prioritization signals
-- Show where those signals disagree
-- Summarize weakness types and affected vendors or products
-- Test whether a KEV ranking model is using technical fields or mostly exposure time
+| Evidence | Result | Implication |
+|---|---:|---|
+| CVEs rated High or Critical | 208,186 of 416,489 (49.99%) | Severity alone leaves half of the catalog in the queue |
+| CVEs with confirmed exploitation (KEV) | 1,870 (0.45%) | Confirmed exploitation is rare enough to review first |
+| KEV CVEs rated Medium or Low | 235 | A severity filter would miss them |
+| CVEs with an EPSS of at least 10% | 4.3% | Likelihood narrows the queue far more than severity |
+| KEV CVEs found in a 1,000-CVE test queue | EPSS 215, technical model 90, CVSS 2 | The model beats CVSS, but EPSS remains the better signal |
 
-This project cannot:
+## Business Problem
 
-- Tell a company which of its own assets are exposed
-- Measure patch compliance, SLA performance, or mean time to remediation
-- Compute organizational risk
+Public catalogs publish more vulnerabilities than any team can investigate. CVSS describes how severe a vulnerability could be. It does not say whether attackers are likely to use it, or already have. A team that works from the highest CVSS score down spends scarce hours on severe-looking CVEs while exploited ones wait.
 
-Those decisions need inventory, scanner, and remediation data that are not in the current sources.
+This project supports one decision: **which published CVEs should an analyst open first?**
 
-## Dataset
+## Analytical Approach
 
-| Item | Detail |
+```mermaid
+flowchart LR
+    A[Public CVE data] --> B[Data quality checks and KEV repair]
+    B --> C[Severity and likelihood analysis]
+    C --> D[Machine learning experiment]
+    D --> E[Robustness tests]
+    E --> F[Recommendation]
+    F --> G[Dashboard and risk register]
+```
+
+| Signal | Question it answers | Role here |
+|---|---|---|
+| CISA KEV | Has exploitation been confirmed? | First priority |
+| EPSS | How likely is exploitation in the next 30 days? | Second priority |
+| CVSS | How severe could it be technically? | Context |
+
+Terms are explained in the [cybersecurity glossary](docs/cybersecurity_glossary.md).
+
+## Finding 1: Severity Alone Is Insufficient
+
+![Matrix of CVSS severity against EPSS bands, showing that most High and Critical CVEs have an EPSS below 10 percent](reports/figures/executive/01_severity_vs_epss.png)
+
+- 93% of High and Critical CVEs have an EPSS below 10%.
+- CVSS and EPSS are weakly related: Pearson 0.157, Spearman 0.255.
+- The top 1,000 CVEs by CVSS and the top 1,000 by EPSS share only 95 CVEs.
+
+**Decision:** do not start a queue from severity.
+
+## Finding 2: Machine Learning Adds Signal Beyond CVSS, But Does Not Beat Current EPSS
+
+The experiment asked whether public CVE characteristics can rank the CVEs that are on the KEV list. All rankings use the same historical test set: 83,298 CVEs, of which 374 are in KEV.
+
+![Bar chart of KEV CVEs found in the top 1,000 by each ranking, led by current EPSS with 215 of 374](reports/figures/executive/03_kev_captured_top_1000.png)
+
+| Ranking | Average Precision | KEV found in top 1,000 | Share of 374 |
+|---|---:|---:|---:|
+| Constant prevalence | 0.00449 | Not applicable | Not applicable |
+| CVSS only | 0.01230 | 2 | 0.5% |
+| Technical Random Forest | 0.05495 | 90 | 24.1% |
+| Full Random Forest, with CVE age | 0.19882 | 136 | 36.4% |
+| Current EPSS, descriptive comparator | 0.37283 | 215 | 57.5% |
+
+A random queue of 1,000 would be expected to contain 4.49 KEV CVEs.
+
+> Technical vulnerability characteristics contain meaningful information associated with known exploitation. However, the current EPSS score demonstrates stronger retrospective ranking performance than the custom Random Forest models. Although the custom models outperform a CVSS-only ranking and the constant-prevalence baseline, the study does not demonstrate incremental operational value over EPSS. Consequently, the recommended investigation strategy retains CISA KEV and EPSS as the primary exploitation-related signals, with CVSS providing technical severity context. The custom Random Forest is retained as a research and explainability benchmark rather than deployed as an unvalidated operational risk score.
+
+<details>
+<summary>How to read these numbers</summary>
+
+- Average Precision measures ranking quality. It is not accuracy. Labelling every CVE as "not KEV" is about 99.55% accurate and finds nothing.
+- The target is membership in the KEV snapshot of 28 December 2026. It is not a forecast.
+- EPSS was never a model input. The current score may include information from after a CVE joined KEV, so it is a descriptive comparator.
+- The test set was already inspected during the project. It is a historical benchmark, not an untouched holdout.
+- The technical model was trained on 333,191 CVEs and the full model on 249,893, with different settings. Use the cross-validation below to compare feature sets.
+
+</details>
+
+## Finding 3: Model Robustness Matters More Than a Higher Score
+
+The full model scored higher. The next question was why.
+
+![Bar chart of Average Precision for four feature sets, showing the full model well above the technical, CVSS-only, and age-only sets](reports/figures/executive/04_feature_ablation.png)
+
+- **Temporal context matters.** Shuffling CVE age and publication year together removes 0.154 of a 0.171 baseline. Older CVEs had more time to enter KEV.
+- **Age is not the whole story.** Alone, age and year reach only 0.017. The technical set also adds two CVSS subscores, so the gap is not purely temporal.
+- **Weakness data helps.** Adding CWE fields to the same CVSS fields lifts Average Precision from 0.018 to 0.047.
+- **Both models are weak on recent CVEs.** For 2025-2026, they reach 0.031 and 0.016. See the [cohort chart](reports/figures/executive/05_cohort_robustness.png).
+
+The technical model is kept for research because it fits the question about technical signal. It is not claimed to generalize better.
+
+## Business Recommendation
+
+1. Review CISA KEV entries first, whatever their severity.
+2. Then review the remaining CVEs with an EPSS of at least 10%.
+3. Use CVSS to understand technical severity, not to open the queue.
+4. Do not use the Random Forest score to prioritize work.
+5. Match the queue to an asset inventory before calling anything a company risk.
+6. Record confirmed risks with an owner, a treatment, a due date, and an assessed residual score.
+
+| Queue | Rule | CVEs |
+|---|---|---:|
+| Watchlist | KEV, or High/Critical with EPSS of at least 10% | 14,303 |
+| Investigation List | KEV, or EPSS of at least 10% at any severity | 18,335 |
+| Screening Queue | KEV, or the Critical zone of the likelihood and impact matrix | 18,176 |
+
+The queues overlap and must not be added. The thresholds are project assumptions, not industry standards.
+
+## Product Demonstration
+
+**Investigation queue: which CVE should an analyst open next?**
+
+![Investigation queue page with the three queue definitions, filters, and CVEs sorted by KEV and EPSS](reports/screenshots/queue.png)
+
+**Risk management: which risks need a leadership decision?** The records shown are synthetic.
+
+![Risk management page with open, critical, overdue, and pending risk counts and a leadership attention list](reports/screenshots/risk-management.png)
+
+**Model performance: is the custom model good enough to use?**
+
+![Model performance page with the conclusion and the historical test comparison of five rankings](reports/screenshots/model.png)
+
+The dashboard is one offline HTML file. Register changes stay in the visitor's browser.
+
+## Data Quality & Trust
+
+The Kaggle dataset has a `cisa_kev` column that is false on every row, including Log4Shell. Used as it is, it would report zero exploited vulnerabilities. The flag was rebuilt by joining the official CISA catalog on CVE ID, and all 1,870 catalog entries matched. The source files were not changed.
+
+- Missing EPSS (282 CVEs) is kept as missing, never as zero.
+- The analysis covers the 416,489 CVEs that have a score. The wider corpus has 454,724.
+- The dashboard build stops if its totals do not reconcile.
+
+Details are in the [data quality assessment](docs/data_quality_assessment.md) and the [project audit](docs/audit_report.md).
+
+## Scope and Limitations
+
+- Public data only. It does not show which assets a company owns or whether they are exposed.
+- A CVE missing from KEV may still have been exploited.
+- The model results are retrospective. They do not predict future KEV entries.
+- One snapshot cannot show how EPSS or CVSS changed over time.
+- The risk register contains synthetic demo records.
+
+More in [model limitations](docs/model_limitations.md).
+
+## Technical Documentation and Reproducibility
+
+| Topic | Document |
 |---|---|
-| Source | [Kaggle: CVE, CISA KEV & EPSS Datasets](https://www.kaggle.com/datasets/francescomanzoni/vulnerability-management-datasets) |
-| Version inspected | 329 |
-| Local snapshot | Downloaded 28 December 2026 |
-| Extra source | Official CISA KEV catalog, version 2026.12.28 |
-| Files | `cve_cisa_epss_enriched_dataset.csv`, `cve_corpus.csv`, `data/raw/cisa_known_exploited_vulnerabilities.json` |
-| License | Apache 2.0 for the Kaggle dataset |
-| Grain | One row per CVE in each Kaggle file |
+| Problem and stakeholders | [Business understanding](docs/business_understanding.md) |
+| Data | [Data dictionary](docs/data_dictionary.md), [feature dictionary](docs/feature_dictionary.md), [snapshot record](data/SNAPSHOT.md) |
+| Method | [Analytical approach](docs/analytical_approach.md), [modeling methodology](docs/modeling_methodology.md), [robustness methodology](docs/model_robustness_methodology.md) |
+| KPIs and rules | [KPI framework](docs/kpi_framework.md), [risk policies](docs/risk_policies.md) |
+| Project record | [Status](PROJECT_STATUS.md), [plan](PROJECT_PLAN.md), [decisions](DECISIONS.md), [changelog](CHANGELOG.md), [audit](docs/audit_report.md) |
 
-The enriched file contains CVSS, EPSS, and publication fields for 416,489 CVEs. That scored table is the EDA analysis population. The corpus file is joined only to attach descriptions, CWE mappings, and CPE mappings.
+| Notebook | Question |
+|---|---|
+| [01-EDA](notebooks/01-EDA.ipynb) | Do severity, likelihood, and confirmed exploitation agree? |
+| [02-Classification](notebooks/02-Classification.ipynb) | Can public characteristics rank KEV CVEs? |
+| [03-Model-Robustness](notebooks/03-Model-Robustness.ipynb) | Why did the full model score higher? |
+| [04-Risk-Management](notebooks/04-Risk-Management.ipynb) | Which CVEs deserve attention first? |
 
-Important limitation: the local `cisa_kev` column is `False` for every row, including all 1,870 CVEs in the official CISA KEV catalog. The analysis therefore joins the official CISA feed and leaves the Kaggle files unchanged.
-
-## Main findings from the executed EDA
-
-- High or Critical labels cover 208,186 CVEs, 49.99% of the scored catalog.
-- Official KEV membership covers 1,870 CVEs, 0.45% of the scored catalog. 235 of those KEV CVEs are Medium or Low.
-- Median EPSS is 0.00628. Only 4.3% of CVEs with an EPSS score reach 0.10.
-- Pearson correlation between CVSS and EPSS is 0.157. Spearman correlation is 0.255.
-- The top-1,000 CVSS and EPSS queues share only 95 CVEs. The CVSS queue contains 72 KEV CVEs; the EPSS queue contains 568.
-- `CWE-79` is the most common official weakness category, with 51,412 unique CVEs.
-
-These findings support a combined review rule: confirmed KEV first, then severity and EPSS together. They do not replace asset matching.
-
-## Classification and model
-
-Experiment A asks which current vulnerability characteristics are associated with official KEV membership. The notebook `notebooks/02-Classification.ipynb` follows four review sections: classification EDA, feature handling, trial models, and the final model.
-
-The selected model is an original-distribution random forest, chosen by validation Average Precision.
-
-| Split | Average Precision |
-|---|---:|
-| Train | 0.28372 |
-| Validation | 0.17343 |
-| Test | 0.19882 |
-
-Test set: 83,298 CVEs, 374 official KEV CVEs.
-
-| Strategy | Average Precision | Recall@1000 | KEV captured in top 1,000 |
-|---|---:|---:|---:|
-| Constant prevalence | 0.00449 | 0.00000 | 0 |
-| CVSS only | 0.01230 | 0.00535 | 2 |
-| Random forest | 0.19882 | 0.36364 | 136 |
-| Current EPSS, descriptive only | 0.37283 | 0.57487 | 215 |
-
-The forest ranks KEV CVEs better than CVSS. It does not beat current EPSS. Train Average Precision is higher than test Average Precision, so the forest overfits. Age and publication year lead the importance table, which fits a retrospective KEV snapshot.
-
-## Model robustness
-
-Phase 3 asks whether that forest learned technical vulnerability characteristics or mainly historical exposure time. The notebook is `notebooks/03-Model-Robustness.ipynb`. Development data are the original train and validation rows: 333,191 CVEs, 1,496 positives. The original test set stays a historical benchmark.
-
-Mean five-fold Average Precision on development data:
-
-| Feature set | Mean AP | Std AP | Mean Recall@1000 |
-|---|---:|---:|---:|
-| Full model, with age and year | 0.16794 | 0.01981 | 0.37902 |
-| Technical model, no age or year | 0.04710 | 0.00436 | 0.24465 |
-| CVSS only | 0.01773 | 0.00211 | 0.09024 |
-| Temporal only | 0.01675 | 0.00461 | 0.06953 |
-
-Temporal features alone do not reproduce the full ranking. Technical features remain above CVSS-only, and CWE raises CVSS-only Average Precision from 0.01773 to 0.04710. Models C and E used the same columns, so their scores match.
-
-The full model's out-of-fold Average Precision falls from 0.67789 on 1988-2014 CVEs to 0.03084 on 2025-2026 CVEs. On development out-of-fold rankings, the top 1,000 captures 262 KEV CVEs for the full model, 84 for the technical model, 0 for CVSS, and 502 for current EPSS.
-
-The retained Phase 3 model is the technical random forest. Its historical test benchmark is Average Precision 0.05495 and 90 KEV CVEs in the top 1,000. That test set has already been inspected.
-
-## Risk management screening
-
-`notebooks/04-Risk-Management.ipynb` applies the five risk-management steps to the public CVE snapshot. It uses the same 1-5 scales as the dashboard tracker. The result is a screening queue, not company risk.
-
-The first-pass queue has 18,176 CVEs:
-
-1. 366 KEV CVEs with known ransomware use
-2. 1,504 other KEV CVEs
-3. 15,480 Critical-zone CVEs that are not KEV and are reachable over the network
-4. 826 other Critical-zone CVEs
-
-High or Critical severity covers 208,067 placed CVEs. 91.7% of them fall outside the Critical zone. The saved queue is `reports/risk_attention_queue.csv`.
-
-## Dashboard
-
-Open `dashboard/CyberRiskIQ_dashboard.html` in a browser, or use the published site at https://nathaliaathar.github.io/cyberriskiq/. It works offline.
-
-The watchlist is KEV, or High/Critical with EPSS of at least 10%. That definition is used by the overview KPI, the default queue filter, and the export flag. The investigation list is wider: 18,335 CVEs, KEV or EPSS of at least 10%.
-
-Public CVE counts and the risk register are shown separately. The register starts with four example risks. Older saved records are migrated without dropping the values already entered. Policy definitions are in `docs/risk_policies.md`.
-
-The previous dashboard is saved as `dashboard/CyberRiskIQ_dashboard_backup_2026-12-29.html`.
-
-Rebuild it after the data or the notebook 02 and 03 reports change:
+**Set up.** Results were verified with Python 3.12.12 and the exact versions in `requirements.txt`.
 
 ```bash
-python dashboard/build_dashboard.py
-```
-
-Edit `dashboard/template.html`, not the generated page. The build stops if its totals do not reconcile.
-
-## Current status
-
-Completed:
-
-- Business understanding
-- Cybersecurity glossary
-- Dataset inspection and data quality assessment
-- Data dictionary
-- KPI framework
-- Executed EDA notebook: `notebooks/01-EDA.ipynb`
-- Modeling methodology and feature dictionary
-- Executed classification and model notebook: `notebooks/02-Classification.ipynb`
-- Executed robustness notebook: `notebooks/03-Model-Robustness.ipynb`
-- Executed risk management notebook: `notebooks/04-Risk-Management.ipynb`
-
-Not started:
-
-- AI security analyst
-
-## Repository layout
-
-```text
-Cyber-Risk-Project/
-├── data/                     <- Local raw snapshot from Kaggle
-│   ├── raw/                  <- Official CISA KEV catalog
-│   └── processed/            <- Saved classification split IDs
-├── docs/                     <- Business, glossary, KPI, dictionary, quality, approach, model notes
-├── notebooks/                <- EDA, classification, robustness, and helpers
-├── dashboard/                <- Offline HTML dashboard and its builder
-├── models/                   <- Selected model artifacts
-├── reports/                  <- Result tables and figures
-├── references/               <- Template data dictionary location
-├── requirements.txt
-└── README.md
-```
-
-## Documentation
-
-- [Business understanding](docs/business_understanding.md)
-- [Cybersecurity glossary](docs/cybersecurity_glossary.md)
-- [KPI framework](docs/kpi_framework.md)
-- [Data dictionary](docs/data_dictionary.md)
-- [Data quality assessment](docs/data_quality_assessment.md)
-- [Analytical approach](docs/analytical_approach.md)
-- [Modeling methodology](docs/modeling_methodology.md)
-- [Feature dictionary](docs/feature_dictionary.md)
-- [Model robustness methodology](docs/model_robustness_methodology.md)
-- [Model limitations](docs/model_limitations.md)
-- [Risk policies](docs/risk_policies.md)
-
-## Setup
-
-```bash
-python -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Place the two Kaggle CSV files in `data/`. Keep the official CISA KEV JSON in `data/raw/`.
+**Rebuild the reports and the dashboard.** The first and third commands need `cve_corpus.csv` (350 MB), which is too large for GitHub. Download version 329 from [Kaggle](https://www.kaggle.com/datasets/francescomanzoni/vulnerability-management-datasets) into `data/`. The charts, the tests, and the published dashboard work without it.
 
-`data/cve_corpus.csv` is not stored in this repository. The file is 350 MB, and GitHub rejects files larger than 100 MB. Download it from the Kaggle dataset linked above. `data/cve_cisa_epss_enriched_dataset.csv` is included.
+```bash
+python scripts/export_historical_test.py
+python scripts/build_executive_charts.py
+python dashboard/build_dashboard.py
+```
 
-Run the EDA notebook, the classification notebook, the robustness notebook, and the risk management notebook from the `notebooks/` folder with a Python environment that includes the packages in `requirements.txt`.
+Edit `dashboard/template.html`, not the generated pages. The builder writes `dashboard/CyberRiskIQ_dashboard.html` and an identical `index.html`.
 
-## Reproducibility
+**Test.** Browser tests and screenshots need Google Chrome.
 
-- Keep the raw CSV files unchanged.
-- Record the Kaggle version, CISA catalog version, and download date.
-- Parse `published_date` with mixed datetime formats.
-- Do not treat missing EPSS as zero.
-- Do not use the local `cisa_kev` flag. Use the official CISA catalog.
-- Re-running on a newer Kaggle version will change counts.
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests
+python scripts/capture_screenshots.py
+```
 
-## Next phase
+**Licensing.** The Kaggle dataset is published under Apache 2.0. No license has been chosen for the code in this repository yet.
 
-Review the technical model, the cohort drop on recent CVEs, and the EPSS comparison. Asset matching remains necessary before any company-specific priority list. Experiment B waits for point-in-time inputs.
+## Future Work
+
+Optional extensions, not missing parts of this release:
+
+- Point-in-time KEV prediction, using EPSS, CVSS, and CWE values as they were on each date
+- Matching to an asset inventory
+- Daily snapshots to measure change
+- AI-assisted investigation that only reads validated results
