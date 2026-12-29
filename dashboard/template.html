@@ -27,7 +27,7 @@ p { margin: 0; }
 .nav-group { margin: 14px 8px 6px; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: #8ea6bf; font-weight: 700; }
 .page { display: none; }
 .page.active { display: block; }
-button.kpi { width: 100%; text-align: left; cursor: pointer; }
+button.kpi { width: 100%; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; }
 button.kpi:hover { border-color: #9eb6d4; }
 .freshness { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
 .freshness span { background: white; border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font-size: 12px; color: var(--muted); }
@@ -35,7 +35,9 @@ button.kpi:hover { border-color: #9eb6d4; }
 .drawer { border: 0; padding: 0; width: min(460px, 100vw); max-width: 100vw; height: 100vh; max-height: 100vh; margin: 0 0 0 auto; border-radius: 0; }
 .drawer .drawer-body { padding: 18px 20px 28px; overflow: auto; height: calc(100vh - 74px); }
 .drawer-head { display: flex; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
-.attention { display: grid; gap: 8px; }
+.attention { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#riskFilters { margin-top: 14px; }
+#activeFilters { margin-bottom: 14px; }
 .attention button { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; text-align: left; border: 1px solid var(--line); background: white; border-radius: 8px; padding: 10px 12px; }
 .attention b { font-size: 18px; }
 .attention span { display: block; font-size: 12px; color: var(--muted); }
@@ -47,7 +49,6 @@ button.kpi:hover { border-color: #9eb6d4; }
 .sidebar a { display: flex; gap: 11px; align-items: center; text-decoration: none; color: #c9d6e5; padding: 11px 12px; border-radius: 7px; margin: 3px 0; font-size: 13px; font-weight: 600; }
 .sidebar a:hover, .sidebar a.active { background: #25445f; color: white; }
 .sidebar a.active { box-shadow: inset 3px 0 #70a9ff; }
-.nav-icon { width: 18px; text-align: center; font-size: 16px; }
 .side-bottom { margin-top: auto; border-top: 1px solid #30485e; padding: 17px 4px 0; font-size: 12px; color: #b0c4d6; }
 .side-bottom strong { color: #fff; display: block; }
 .workspace { min-width: 0; }
@@ -58,6 +59,7 @@ button.kpi:hover { border-color: #9eb6d4; }
 .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 1.4px; color: var(--blue); text-transform: uppercase; }
 .section { scroll-margin-top: 18px; margin-bottom: 30px; }
 .section-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.section-title h1 { margin-top: 0; }
 .section-title p { font-size: 13px; color: var(--muted); margin-top: 3px; }
 .two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
 .equal { grid-template-columns: 1fr 1fr; }
@@ -68,7 +70,7 @@ button.kpi:hover { border-color: #9eb6d4; }
 .panel { padding: 17px 18px; min-width: 0; }
 .panel-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 14px; }
 .panel-head p { margin-top: 4px; }
-.metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.metrics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .metrics.four { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 14px; }
 .kpi { padding: 15px 14px 12px; border-top: 3px solid #9eb2ca; min-width: 0; }
 .kpi.red { border-top-color: #c64352; }
@@ -103,7 +105,7 @@ button.kpi:hover { border-color: #9eb6d4; }
 .btn:disabled { opacity: .45; cursor: default; }
 .toolbar { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-bottom: 13px; }
 input[type=search], select { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; color: var(--ink); background: #fff; font-size: 12px; }
-.toolbar input { flex: 1; min-width: 200px; }
+.toolbar input[type=search] { flex: 1; min-width: 200px; }
 .pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--muted); }
 .pager div { display: flex; gap: 8px; }
 
@@ -142,35 +144,12 @@ svg.chart rect:hover { opacity: .75; }
 .footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
 
 /* Risk Management Tracker */
-.nav-divider { border-top: 1px solid #30485e; margin: 12px 4px; }
-.stepper { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; background: var(--bg); padding: 10px 0; margin-bottom: 14px; }
-.stepper button { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); background: white; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: 700; color: var(--ink); text-align: left; }
-.stepper button:hover { background: #eef4ff; }
-.step-number { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--nav); color: white; font-size: 12px; font-weight: 700; flex-shrink: 0; }
-#trackerView .section { scroll-margin-top: 78px; }
-.step-title { display: flex; gap: 11px; align-items: center; }
-.cards { display: grid; gap: 12px; }
-.cards.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cards.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.cards.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.card { background: white; border: 1px solid var(--line); border-radius: 9px; padding: 14px; font-size: 12px; color: var(--muted); text-align: left; }
-.card h3 { color: var(--ink); margin-bottom: 4px; }
-.card .evidence { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 9px; color: var(--ink); }
-button.card:hover { border-color: #8fb1ee; }
-button.card[aria-pressed=true] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
-.card-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
-.response-list { display: grid; gap: 7px; }
 .subhead { margin: 18px 0 9px; }
-.scale { display: grid; gap: 5px; }
-.scale div { display: grid; grid-template-columns: 26px 120px minmax(0, 1fr); gap: 9px; align-items: center; font-size: 12px; padding: 7px 9px; border-radius: 6px; background: #f8fafc; }
-.scale b:first-child { font-size: 15px; }
-.formula { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
-.formula label { font-size: 12px; color: var(--muted); display: grid; gap: 4px; }
 .level { display: inline-block; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .level.low { background: #bfe8d8; color: #0d4a3b; }
 .level.medium { background: #ffd673; color: #573a00; }
 .level.critical { background: #c92a47; color: white; }
-.matrix-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; }
+.level.pending { background: #e8edf2; color: #4a596a; }
 .risk-matrix { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; font-size: 12px; }
 .risk-matrix th { color: var(--muted); font-weight: 600; padding: 4px 2px; }
 .risk-matrix th[scope=row] { text-align: right; padding-right: 8px; }
@@ -185,12 +164,12 @@ button.card[aria-pressed=true] { border-color: var(--blue); box-shadow: 0 0 0 1p
 .cell.empty { opacity: .42; }
 .cell:hover { border-color: #14283d88; }
 .cell[aria-pressed=true] { border-color: var(--ink); opacity: 1; }
-.level-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-.level-totals div { border-radius: 7px; padding: 9px 11px; font-size: 12px; }
-.level-totals strong { display: block; font-size: 20px; line-height: 1.25; }
 .plain-list { margin: 0; padding-left: 18px; font-size: 13px; }
 .plain-list li { margin: 6px 0; }
-.link-btn { border: 0; background: none; padding: 4px 6px; color: #1d4ed8; font-size: 12px; font-weight: 700; }
+.conclusion { font-size: 14px; line-height: 1.6; }
+.date-field { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+.date-field input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; font-size: 12px; color: var(--ink); }
+.link-btn { white-space: nowrap; border: 0; background: none; padding: 4px 6px; color: #1d4ed8; font-size: 12px; font-weight: 700; }
 .link-btn:hover { text-decoration: underline; }
 .primary { background: var(--blue); border-color: var(--blue); color: white; }
 .btn.primary:hover:not(:disabled) { background: #1d4ed8; }
@@ -201,6 +180,7 @@ dialog::backdrop { background: #10243899; }
 .form-grid label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; align-content: start; }
 .form-grid .full { grid-column: 1 / -1; }
 .form-grid input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; font-size: 13px; font-weight: 400; min-width: 0; }
+.form-grid .check { display: flex; align-items: center; gap: 8px; }
 .form-grid select { font-weight: 400; font-size: 13px; min-width: 0; }
 
 @media (max-width: 1200px) {
@@ -213,13 +193,11 @@ dialog::backdrop { background: #10243899; }
 @media (max-width: 950px) {
   .shell, .two, .equal, .insights { grid-template-columns: minmax(0, 1fr); }
   .sidebar { height: auto; position: static; padding: 14px 18px; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 5px; }
-  .brand-sub, .side-bottom, .nav-icon { display: none; }
+  .brand-sub, .side-bottom, .nav-group { display: none; }
   .sidebar a { font-size: 12px; padding: 7px 9px; margin: 0; }
   .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .metrics.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .matrix-layout, .matrix-pair { grid-template-columns: minmax(0, 1fr); }
-  .cards.c3, .cards.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nav-divider { display: none; }
+  .matrix-pair, .attention { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .main { padding: 18px 12px; }
@@ -228,12 +206,11 @@ dialog::backdrop { background: #10243899; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel { padding: 13px; }
   .panel-head, .section-title { flex-wrap: wrap; }
-  .cards.c2, .cards.c3, .cards.c4, .form-grid { grid-template-columns: minmax(0, 1fr); }
-  .stepper { display: flex; overflow-x: auto; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
   .risk-matrix { min-width: 560px; }
 }
 @media print {
-  .sidebar, .toolbar, .stepper, .btn, .link-btn, select { display: none !important; }
+  .sidebar, .toolbar, .btn, .link-btn, select { display: none !important; }
   .shell { display: block; }
   .main { padding: 0; max-width: none; }
   .panel, .kpi, .insight { box-shadow: none; break-inside: avoid; }
@@ -264,7 +241,7 @@ dialog::backdrop { background: #10243899; }
   <div class="nav-group">Administration</div>
   <a href="#quality">Data quality</a>
   <a href="#methodology">Risk policies</a>
-  <div class="side-bottom"><strong>Public CVE data</strong>The risk register is a local example until you replace it.</div>
+  <div class="side-bottom"><strong>Public CVE data</strong>The risk register stays in this browser.</div>
 </aside>
 
 <div class="workspace"><main class="main">
@@ -274,8 +251,8 @@ dialog::backdrop { background: #10243899; }
   <div class="heading">
     <div>
       <div class="eyebrow">Executive overview</div>
-      <h1>What needs attention now?</h1>
-      <p class="sub">Public vulnerability intelligence and the local risk register, kept separate.</p>
+      <h1>Which vulnerabilities should the team investigate first?</h1>
+      <p class="sub">Prioritizing investigations when analyst capacity is limited and technical severity alone is insufficient.</p>
     </div>
     <div class="heading-right">
       <div>Data snapshot<b data-date="snapshot"></b></div>
@@ -284,6 +261,25 @@ dialog::backdrop { background: #10243899; }
   </div>
   <div class="freshness" id="freshness"></div>
   <div class="notice" id="headline"></div>
+  <div class="two">
+    <div class="panel">
+      <div class="panel-head"><div><h3>Conclusion</h3></div></div>
+      <p class="conclusion" data-conclusion></p>
+      <div class="callout"><b>Recommended investigation order</b>
+        <ol class="plain-list">
+          <li>Review CISA KEV entries. Exploitation is already confirmed.</li>
+          <li>Then review the remaining CVEs with an EPSS of at least 10%.</li>
+          <li>Use CVSS as technical severity context, not as the starting point.</li>
+          <li>Confirm the affected product is in use before opening a risk.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h3>Current EPSS captures more KEV-listed CVEs than the custom models</h3><p class="sub" id="overviewCaptureNote"></p></div></div>
+      <div id="overviewCapture"></div>
+      <p class="foot">EPSS is a retrospective comparator. The current score may already reflect known exploitation, so this is not a forecast test. <a href="#model">See model performance</a>.</p>
+    </div>
+  </div>
   <h2 class="subhead">Public vulnerability intelligence</h2>
   <p class="sub">Counts of published CVEs. These are not vulnerabilities confirmed on a company asset.</p>
   <div class="metrics" id="kpis"></div>
@@ -298,7 +294,7 @@ dialog::backdrop { background: #10243899; }
 
 <section class="section page" id="activity">
   <div class="section-title">
-    <div><h2>Recent activity</h2><p>New publications and new confirmed exploitation, by recorded date.</p></div>
+    <div><h1>What changed recently?</h1><p>New publications and new confirmed exploitation, by recorded date.</p></div>
     <select id="dayRange" aria-label="Days shown">
       <option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option>
     </select>
@@ -335,11 +331,11 @@ dialog::backdrop { background: #10243899; }
 </section>
 
 <section class="section page" id="landscape">
-  <div class="section-title"><div><h2>Risk landscape</h2><p>Where severity and exploitation likelihood disagree.</p></div></div>
+  <div class="section-title"><div><h1>Technical severity is a weak proxy for exploitation likelihood</h1><p>What would a severity-only queue miss, and what would it add?</p></div></div>
   <div class="insights" id="insights"></div>
   <div class="two">
     <div class="panel">
-      <div class="panel-head"><div><h3>Severity by exploitation likelihood</h3><p class="sub" id="matrixNote"></p></div></div>
+      <div class="panel-head"><div><h3>Most High and Critical CVEs have a low EPSS</h3><p class="sub" id="matrixNote"></p></div></div>
       <div class="table-wrap"><table class="heat" id="heatmap"></table></div>
       <div class="legend">
         <span><i class="swatch" style="background:#b9d3f4"></i>EPSS below 10%</span>
@@ -349,7 +345,7 @@ dialog::backdrop { background: #10243899; }
       <p class="callout" id="correlationNote"></p>
     </div>
     <div class="panel">
-      <div class="panel-head"><div><h3>CVSS severity</h3><p class="sub">All scored CVEs</p></div></div>
+      <div class="panel-head"><div><h3>Half of the catalog is High or Critical</h3><p class="sub">All scored CVEs</p></div></div>
       <div id="severityBars"></div>
       <p class="callout" id="versionNote"></p>
     </div>
@@ -358,21 +354,27 @@ dialog::backdrop { background: #10243899; }
 
 <section class="section page" id="queue">
   <div class="section-title">
-    <div><h2>Investigation queue</h2><p>The watchlist is KEV, or High/Critical with EPSS of at least 10%. The wider list also keeps lower-severity CVEs with EPSS of at least 10%.</p></div>
+    <div><h1>What should an analyst open next?</h1><p>Sorted by KEV first, then EPSS. The Random Forest score is not used here.</p></div>
     <button class="btn" id="exportBtn">Export filtered CSV</button>
+  </div>
+  <div class="panel section">
+    <div class="panel-head"><div><h3>Three queues, three purposes</h3><p class="sub">Thresholds are project assumptions. They are not industry standards.</p></div></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Queue</th><th>Rule</th><th class="num">CVEs</th><th>Use it to</th></tr></thead><tbody id="queueDefinitions"></tbody></table></div>
+    <p class="foot">The queues overlap. Do not add them together.</p>
   </div>
   <div class="panel">
     <div class="toolbar">
       <input type="search" id="q" placeholder="Search CVE, vendor or product" aria-label="Search CVE, vendor or product">
       <select id="viewFilter" aria-label="Queue">
         <option value="watch">Watchlist</option>
+        <option value="investigation">Investigation List</option>
+        <option value="screening">Screening Queue</option>
         <option value="kev">Known exploited</option>
         <option value="highprob">High exploitation probability</option>
         <option value="severe">High severity and high EPSS</option>
         <option value="hidden">Lower severity, high EPSS</option>
         <option value="recentkev">Added to KEV in the last 90 days</option>
         <option value="ransom">KEV with known ransomware use</option>
-        <option value="all">Investigation list</option>
       </select>
       <select id="severityFilter" aria-label="Severity">
         <option value="all">All severities</option><option value="CRITICAL">Critical</option><option value="HIGH">High</option><option value="MEDIUM">Medium</option><option value="LOW">Low</option>
@@ -390,42 +392,59 @@ dialog::backdrop { background: #10243899; }
       <tbody id="cveRows"></tbody>
     </table></div>
     <div class="pager"><span id="rowCount" aria-live="polite"></span><div><button class="btn" id="prevBtn">Previous</button><button class="btn" id="nextBtn">Next</button></div></div>
-    <p class="foot">Watchlist definition, used by the KPI, this default filter, and the export flag: KEV, or High/Critical with EPSS of at least 10%. The 10% cut-off is a project assumption. A CVE can be opened as a risk only after you confirm exposure, asset, impact, and owner. Product names come from CISA for KEV rows and from the first listed CPE otherwise.</p>
+    <p class="foot">A CVE becomes a risk only after you confirm exposure, asset, impact, and owner. Product names come from CISA for KEV rows and from the first listed CPE otherwise.</p>
   </div>
 </section>
 
 <section class="section page" id="model">
-  <div class="section-title"><div><h2>Model results</h2><p>Can public CVE characteristics rank the vulnerabilities that are on the KEV list?</p></div></div>
-  <div class="notice" id="modelHeadline"></div>
-  <div class="panel gap-top"><div class="panel-head"><div><h3>Held-out test comparison</h3><p class="sub">Retrospective KEV membership. EPSS is a comparison score, not a model input.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Strategy</th><th class="num">Average Precision</th><th class="num">ROC-AUC</th></tr></thead><tbody id="modelScores"></tbody></table></div></div>
+  <div class="section-title"><div><h1>Machine learning adds signal beyond CVSS, but does not beat current EPSS</h1><p>Can public CVE characteristics rank the vulnerabilities that are on the KEV list?</p></div></div>
+  <div class="panel"><div class="panel-head"><h3>Conclusion</h3></div><p class="conclusion" data-conclusion></p></div>
+  <div class="notice gap-top" id="modelHeadline"></div>
   <div class="panel">
+    <div class="panel-head"><div><h3>Historical test comparison</h3><p class="sub" id="testNote"></p></div></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Ranking</th><th class="num">Average Precision</th><th class="num">ROC-AUC</th><th class="num">KEV in top 1,000</th><th class="num">Recall</th></tr></thead><tbody id="modelScores"></tbody></table></div>
+    <div class="callout"><b>How to read this</b>
+      <ul class="plain-list">
+        <li>Average Precision measures ranking quality. It is not accuracy. A model that labels every CVE as not KEV is about 99.55% accurate and finds nothing.</li>
+        <li id="randomNote"></li>
+        <li>EPSS was never a model input. The current score may include information from after a CVE joined KEV, so it is a descriptive comparator.</li>
+        <li>This test set was already inspected during the project. It is a historical benchmark, not an untouched holdout.</li>
+        <li id="trainingNote"></li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel gap-top">
     <div class="panel-head">
       <div><h3>How many KEV CVEs does each ranking find?</h3><p class="sub" id="capacityNote"></p></div>
-      <select id="capacityK" aria-label="Review capacity"></select>
+      <div class="actions">
+        <select id="capacityPopulation" aria-label="Evaluation population"><option value="test">Historical test</option><option value="development">Development, out of fold</option></select>
+        <select id="capacityK" aria-label="Review capacity"></select>
+      </div>
     </div>
     <div class="table-wrap"><table class="data-table">
       <thead><tr><th>Ranking</th><th class="bar-cell">Share of KEV found</th><th class="num">KEV found</th><th class="num">Recall</th><th class="num">Precision</th><th class="num">Lift over random</th></tr></thead>
       <tbody id="capacityRows"></tbody>
     </table></div>
-    <p class="foot">CVSS ties are broken by CVE ID here. Many CVEs share a score of 10.0, which is why CVSS finds so few at small capacities. EPSS is a comparison only and was never a model input. It may already reflect known exploitation.</p>
+    <p class="foot">The two populations are different sets of CVEs. Do not compare their counts. CVSS ties are broken by CVE ID, and many CVEs share a score of 10.0, so CVSS finds few at small capacities.</p>
   </div>
   <div class="two equal gap-top">
     <div class="panel">
-      <div class="panel-head"><div><h3>What drives the ranking?</h3><p class="sub">Mean Average Precision, five folds. Higher is better.</p></div></div>
+      <div class="panel-head"><div><h3>Much of the full model's retrospective performance depends on temporal context</h3><p class="sub">Mean Average Precision and standard deviation, five development folds</p></div></div>
       <div id="ablationBars"></div>
       <p class="callout" id="ablationNote"></p>
     </div>
     <div class="panel">
-      <div class="panel-head"><div><h3>Does it work on newer CVEs?</h3><p class="sub">Average Precision by publication period</p></div></div>
-      <div class="legend"><span><i class="swatch" style="background:#527bb2"></i>Full model</span><span><i class="swatch" style="background:#0d9488"></i>Technical model (retained)</span></div>
+      <div class="panel-head"><div><h3>Both models are weaker on recent CVEs</h3><p class="sub">Average Precision by publication period, development out of fold</p></div></div>
+      <div class="legend"><span><i class="swatch" style="background:#5b8bc4"></i>Full RF</span><span><i class="swatch" style="background:#0d9488"></i>Technical RF</span></div>
       <div id="cohortChart"></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Period</th><th class="num">CVEs</th><th class="num">KEV</th><th class="num">KEV rate</th></tr></thead><tbody id="cohortRows"></tbody></table></div>
       <p class="callout" id="cohortNote"></p>
     </div>
   </div>
 </section>
 
 <section class="section page" id="products">
-  <div class="section-title"><div><h2>Vendors and weaknesses</h2><p>Useful for matching against an asset inventory. This is not a vendor security ranking.</p></div></div>
+  <div class="section-title"><div><h1>Which products and weaknesses should be matched to the inventory?</h1><p>Counts reflect catalog mapping. This is not a vendor security ranking.</p></div></div>
   <div class="two equal">
     <div class="panel">
       <div class="panel-head">
@@ -444,12 +463,13 @@ dialog::backdrop { background: #10243899; }
 </section>
 
 <section class="section page" id="quality">
-  <div class="section-title"><div><h2>Data quality</h2><p>What these numbers can and cannot support.</p></div></div>
+  <div class="section-title"><div><h1>Can these numbers be trusted?</h1><p>What the data can and cannot support.</p></div></div>
   <div class="two equal">
     <div class="panel">
       <div class="panel-head"><div><h3>Field coverage</h3><p class="sub">Share of scored CVEs with each field</p></div></div>
       <div id="coverageBars"></div>
-      <p class="callout">The Kaggle KEV column is false on every row. All KEV figures use the official CISA catalog, version <span id="kevVersion"></span>.</p>
+      <p class="callout"><b>A source flag was wrong on every row.</b> The Kaggle KEV column is false for all scored CVEs, including every CVE CISA lists. The flag was rebuilt by joining the official CISA catalog, version <span id="kevVersion"></span>, on CVE ID. All <span id="kevMatched"></span> catalog entries matched. Without that check, this page would report zero exploited vulnerabilities.</p>
+      <p class="callout"><b>Scored population, not the full CVE list.</b> These pages cover CVEs that have a CVSS score in the snapshot. CVEs without a score are outside every count.</p>
     </div>
     <div class="panel">
       <div class="panel-head"><div><h3>Not available yet</h3><p class="sub">What each item needs before it can be shown</p></div></div>
@@ -458,7 +478,6 @@ dialog::backdrop { background: #10243899; }
         <tr><td><b>Patch SLA and time to remediate</b></td><td>Remediation dates</td></tr>
         <tr><td><b>EPSS and CVSS changes</b></td><td>A second dated snapshot</td></tr>
         <tr><td><b>Forecast of future KEV entries</b></td><td>Historical EPSS, CVSS and CWE values</td></tr>
-        <tr><td><b>AI analyst</b></td><td>Planned for a later phase</td></tr>
       </tbody></table>
       <p class="callout">A CVE missing from KEV may still have been exploited. A low EPSS does not mean a CVE is safe.</p>
     </div>
@@ -468,8 +487,28 @@ dialog::backdrop { background: #10243899; }
 </div>
 
 <section class="section page" id="explain">
-  <div class="heading"><div><div class="eyebrow">Predictive intelligence</div><h1>What the retained model uses</h1><p class="sub">Permutation importance for retrospective KEV membership. This is not a 30-day exploitation probability.</p></div></div>
-  <div class="panel"><div id="explainBars"></div><p class="callout" id="explainNote"></p></div>
+  <div class="heading"><div><div class="eyebrow">Predictive intelligence</div><h1>Full Model Explainability — Why Retrospective Performance Was Higher</h1><p class="sub">This page explains the full Random Forest, not the technical model kept for research.</p></div></div>
+  <div class="panel"><div class="panel-head"><h3>Conclusion</h3></div><p class="conclusion" data-conclusion></p></div>
+  <div class="two gap-top">
+    <div class="panel">
+      <div class="panel-head"><div><h3>CVE age and publication year carry much of the ranking</h3><p class="sub">Drop in Average Precision when one field is shuffled</p></div></div>
+      <div class="legend"><span><i class="swatch" style="background:#d18b29"></i>Temporal field</span><span><i class="swatch" style="background:#5b8bc4"></i>Technical field</span></div>
+      <div id="explainBars"></div>
+      <p class="callout" id="explainNote"></p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h3>What was measured</h3></div></div>
+      <table class="data-table"><tbody>
+        <tr><td><b>Model</b></td><td>Full Random Forest, refit in notebook 03 on 80% of the development data</td></tr>
+        <tr><td><b>Feature set</b></td><td>30 fields: CVE age, publication year, CVSS fields, and weakness (CWE) fields</td></tr>
+        <tr><td><b>Evaluation sample</b></td><td>The other 20% of the development data, 66,639 CVEs</td></tr>
+        <tr><td><b>Method</b></td><td>Permutation importance, five repeats per field</td></tr>
+        <tr><td><b>Metric</b></td><td>Decrease in Average Precision, from a baseline of 0.171</td></tr>
+        <tr><td><b>Cross-check</b></td><td>SHAP on 400 of those CVEs ranks the same three fields first</td></tr>
+      </tbody></table>
+      <p class="callout"><b>Not a cause.</b> These values describe how the fitted model ranks CVEs. They do not show that age or weakness type leads to exploitation.</p>
+    </div>
+  </div>
 </section>
 
 <section class="section page" id="methodology">
@@ -481,15 +520,24 @@ dialog::backdrop { background: #10243899; }
   <div class="heading">
     <div>
       <div class="eyebrow">Risk management</div>
-      <h1>Residual risk and treatment progress</h1>
+      <h1>Which risks need a leadership decision?</h1>
       <p class="sub">Scores come from the register. Public CVE scores are not used as organizational impact.</p>
     </div>
     <div class="actions">
       <button class="btn primary" data-action="add">Add a risk</button>
-      <button class="btn" id="exportRisks">Export CSV</button>
+      <button class="btn" id="exportRisks">Export register CSV</button>
+      <button class="btn" id="resetDemo">Restore demo records</button>
     </div>
   </div>
-  <div class="notice" id="sampleNotice"><b>Example register.</b> The starting records are illustrations, not findings about a real company. Residual scores on migrated records were copied from the single score already stored, and stay marked until you assess residual likelihood and impact.</div>
+  <div class="freshness" id="registerDates"></div>
+  <div class="toolbar">
+    <label class="date-field">Operational date <input type="date" id="asOfDate"></label>
+    <label class="date-field">Appetite threshold
+      <select id="appetiteScore"><option value="10">10</option><option value="12">12</option><option value="15" selected>15</option><option value="20">20</option></select>
+    </label>
+    <span class="sub">Overdue, upcoming, and review checks use the operational date. The threshold returns to 15 when the page reloads.</span>
+  </div>
+  <div class="notice" id="sampleNotice"><b>Synthetic demo register.</b> Records marked Demo are invented to show the workflow. They are not findings about a real company. Demo dates are set relative to today.</div>
   <div class="metrics" id="trackerKpis"></div>
   <div class="toolbar" id="riskFilters">
     <input type="search" id="riskSearch" placeholder="Search risk, asset, owner or CVE" aria-label="Search the risk register">
@@ -505,16 +553,16 @@ dialog::backdrop { background: #10243899; }
   <p class="sub" id="activeFilters"></p>
 
   <section class="panel section">
-    <div class="panel-head"><div><h2>Leadership attention</h2><p class="sub">Select an item to filter the register.</p></div></div>
+    <div class="panel-head"><div><h2>Leadership attention</h2><p class="sub">Select an item to filter the register.</p></div><button class="btn" type="button" data-drill="attention" id="attentionAll"></button></div>
     <div class="attention" id="attentionList"></div>
   </section>
 
   <section class="section">
-    <div class="section-title"><div><h2>Risk posture</h2><p>Inherent risk is before controls. Residual risk is what remains after controls now in place. Target residual risk is not stored.</p></div>
+    <div class="section-title"><div><h2>Risk posture</h2><p>Inherent risk is before controls. Residual risk is what remains after the controls now in place.</p></div>
       <select id="matrixMode" aria-label="Matrix view"><option value="both">Compare both</option><option value="inherent">Inherent</option><option value="residual">Residual</option></select>
     </div>
     <div class="matrix-pair" id="matrixPair"></div>
-    <p class="note foot">Project levels: Low 1-4, Medium 5-14, Critical 15-25. A score of 5 is Medium. Appetite is a residual score of 15 or more. These are project rules, not a universal standard.</p>
+    <p class="note foot">Project levels: Low 1-4, Medium 5-14, Critical 15-25. A score of 5 is Medium. These are project rules, not a universal standard.</p>
   </section>
 
   <section class="two section">
@@ -523,7 +571,11 @@ dialog::backdrop { background: #10243899; }
   </section>
   <section class="two section">
     <div class="panel"><div class="panel-head"><div><h2>Treatment workload by owner</h2><p class="sub">Open risks by treatment owner</p></div></div><div id="treatmentOwnerBars"></div></div>
-    <div class="panel"><div class="panel-head"><div><h2>Overdue actions by business unit</h2><p class="sub">Open, not accepted, due before the snapshot</p></div></div><div id="overdueUnitBars"></div><div id="upcomingDeadlines"></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Overdue actions by business unit</h2><p class="sub">Open, not accepted, due before the operational date</p></div></div><div id="overdueUnitBars"></div></div>
+  </section>
+  <section class="two equal section">
+    <div class="panel"><div class="panel-head"><div><h2>Overdue treatments</h2><p class="sub">Oldest due date first</p></div></div><div id="overdueList"></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Upcoming deadlines</h2><p class="sub">Due on or after the operational date</p></div></div><div id="upcomingDeadlines"></div></div>
   </section>
   <section class="two section">
     <div class="panel"><div class="panel-head"><div><h2>Open risks by business unit</h2></div></div><div id="unitBars"></div></div>
@@ -552,7 +604,7 @@ dialog::backdrop { background: #10243899; }
   </section>
 </section>
 
-<footer class="footer">CyberRiskIQ portfolio project. Sources: Kaggle CVE, CISA KEV and EPSS Datasets v329, the official CISA KEV catalog, and saved results from notebooks 02 and 03. Works offline. Only CVE links open the internet.</footer>
+<footer class="footer">CyberRiskIQ portfolio project. Sources: Kaggle CVE, CISA KEV and EPSS Datasets v329, the official CISA KEV catalog, and saved results from notebooks 02, 03, and 04. Works offline. Only CVE links open the internet.</footer>
 </main></div></div>
 
 <dialog id="riskDialog" aria-labelledby="dialogTitle">
@@ -570,9 +622,11 @@ dialog::backdrop { background: #10243899; }
       <label>Inherent impact<select name="inherent_impact"></select></label>
       <label>Residual likelihood<select name="residual_likelihood"></select></label>
       <label>Residual impact<select name="residual_impact"></select></label>
+      <label class="full check"><input type="checkbox" name="residual_assessed"> Residual likelihood and impact were assessed after current controls</label>
       <label>Treatment<select name="treatment"></select></label>
       <label>Due date<input name="due_date" type="date"></label>
       <label>Completed date<input name="completed_date" type="date"></label>
+      <label>Last review<input name="last_review" type="date"></label>
       <label>Next review<input name="next_review" type="date"></label>
       <label>Linked CVE<input name="cve_id" maxlength="20" placeholder="Optional"></label>
       <label>Monitored through<select name="monitor"></select></label>
@@ -594,6 +648,7 @@ dialog::backdrop { background: #10243899; }
 <script>
 const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
 const overview = DATA.overview;
+const CONCLUSION = 'Technical vulnerability characteristics contain meaningful information associated with known exploitation. However, the current EPSS score demonstrates stronger retrospective ranking performance than the custom Random Forest models. Although the custom models outperform a CVSS-only ranking and the constant-prevalence baseline, the study does not demonstrate incremental operational value over EPSS. Consequently, the recommended investigation strategy retains CISA KEV and EPSS as the primary exploitation-related signals, with CVSS providing technical severity context. The custom Random Forest is retained as a research and explainability benchmark rather than deployed as an unvalidated operational risk score.';
 const byId = id => document.getElementById(id);
 
 // ---------- Formatting ----------
@@ -639,7 +694,8 @@ function cveLink(id) {
 
 // ---------- Reusable charts ----------
 function drawBars(id, rows, {max = null, format = count} = {}) {
-  const top = max || Math.max(...rows.map(row => row.value));
+  // Use 1 when every value is zero, so the bar width stays valid.
+  const top = max || Math.max(...rows.map(row => row.value)) || 1;
   byId(id).innerHTML = rows.map(row => `
     <div class="barrow"><span>${escapeHtml(row.label)}</span>
       <div class="bartrack"><div class="barfill" style="width:${row.value / top * 100}%;background:${row.color || '#527bb2'}"></div></div>
@@ -697,16 +753,21 @@ function freshnessHtml() {
 function drawOverview() {
   document.querySelectorAll('[data-date=snapshot]').forEach(node => { node.textContent = longDate(DATA.snapshot_date); });
   byId('freshness').innerHTML = freshnessHtml();
+  document.querySelectorAll('[data-conclusion]').forEach(node => { node.textContent = CONCLUSION; });
   const recentKev = DATA.activity.daily.slice(-30).reduce((sum, day) => sum + day[2], 0);
-  byId('headline').innerHTML = `<b>Public catalog, not company exposure.</b> High and Critical cover ${percent(overview.high_critical / overview.scored, 0)} of scored CVEs. The watchlist narrows that to ${count(overview.watchlist)} CVEs.`;
+  byId('headline').innerHTML = `<b>Public catalog, not company exposure.</b> High and Critical cover ${percent(overview.high_critical / overview.scored, 0)} of scored CVEs. The Watchlist narrows that to ${count(overview.watchlist)} CVEs.`;
   byId('kpis').innerHTML = [
     {label: 'Scored CVEs', value: count(overview.scored), note: 'Unique published CVE IDs'},
     {label: 'High or Critical', value: count(overview.high_critical), note: percent(overview.high_critical / overview.scored) + ' of scored CVEs', tone: 'amber'},
     {label: 'Known exploited', value: count(overview.kev), note: 'Official CISA KEV catalog', tone: 'red'},
     {label: 'EPSS 10% or more', value: count(overview.high_epss), note: 'Project cut-off, missing EPSS excluded', tone: 'blue'},
-    {label: 'Watchlist', value: count(overview.watchlist), note: 'KEV, or High/Critical with EPSS of at least 10%', tone: 'teal'},
+    {label: 'Watchlist', value: count(overview.watchlist), note: 'KEV, or High/Critical with EPSS of 10% or more', tone: 'teal'},
     {label: 'KEV added, 30 days', value: count(recentKev), note: 'By CISA date added', tone: 'red'},
   ].map(kpiCard).join('');
+  const test = STRATEGIES.filter(strategy => strategy.test);
+  byId('overviewCaptureNote').textContent = `KEV CVEs found in the top 1,000 of ${count(testSummary('cvss_only').rows)} historical test CVEs. The test set contains ${count(testSummary('cvss_only').positive_count)}.`;
+  drawBars('overviewCapture', test.map(strategy => ({label: strategy.name, value: capacityRow('test', strategy, 1000).captured_positives, color: strategy.color})),
+    {format: value => Number.isInteger(value) ? count(value) : value.toFixed(1)});
   drawOrgOverview();
 }
 
@@ -765,23 +826,26 @@ function drawLandscape() {
 }
 
 // ---------- Investigation queue ----------
-const [ID, SEVERITY, CVSS, EPSS, PUBLISHED, VENDOR, PRODUCT, ADDED, DUE, RANSOMWARE, WATCH, LIKELIHOOD, IMPACT, PERIOD, VECTOR] = Array.from({length: 15}, (_, index) => index);
+const [ID, SEVERITY, CVSS, EPSS, PUBLISHED, VENDOR, PRODUCT, ADDED, DUE, RANSOMWARE, WATCH, LIKELIHOOD, IMPACT, PERIOD, VECTOR, SCREENING] = Array.from({length: 16}, (_, index) => index);
 const PAGE_SIZE = 25;
 let page = 0;
 let filteredRows = [];
 
 const isHighSeverity = row => row[SEVERITY] === 'HIGH' || row[SEVERITY] === 'CRITICAL';
 const hasEpss = row => row[EPSS] !== null && row[EPSS] !== '';
-const recentKevStart = '2026-09-29';
+// The first day of the 90-day series, so this filter matches the activity KPI.
+const recentKevStart = DATA.activity.daily[0][0];
+const inInvestigationList = row => row[ADDED] !== '' || (hasEpss(row) && row[EPSS] >= 0.10);
 const views = {
   watch: row => row[WATCH] === 1,
+  investigation: inInvestigationList,
+  screening: row => row[SCREENING] === 1,
   kev: row => row[ADDED] !== '',
   highprob: row => hasEpss(row) && row[EPSS] >= 0.10,
   severe: row => isHighSeverity(row) && hasEpss(row) && row[EPSS] >= 0.10,
   hidden: row => !isHighSeverity(row) && hasEpss(row) && row[EPSS] >= 0.10,
   recentkev: row => row[ADDED] !== '' && row[ADDED] >= recentKevStart,
   ransom: row => row[RANSOMWARE] === 1,
-  all: () => true,
 };
 const byEpss = (a, b) => b[EPSS] - a[EPSS] || a[ID].localeCompare(b[ID]);
 const sorters = {
@@ -797,7 +861,17 @@ function reviewReason(row) {
     const ransomware = row[RANSOMWARE] ? ', used in ransomware' : '';
     return 'Known exploited' + ransomware + (row[EPSS] < 0.1 ? ', although EPSS is low' : '');
   }
+  if (!inInvestigationList(row)) return 'Critical severity and EPSS between 4% and 10%';
   return isHighSeverity(row) ? 'High severity and EPSS of 10% or more' : 'Lower severity, but EPSS of 10% or more';
+}
+
+function drawQueueDefinitions() {
+  const queues = [
+    ['Watchlist', 'KEV, or High/Critical with EPSS of at least 10%', overview.watchlist, 'Start here when capacity is most limited'],
+    ['Investigation List', 'KEV, or EPSS of at least 10% at any severity', overview.investigation_list, 'Keep lower-severity CVEs with likely exploitation'],
+    ['Screening Queue', 'KEV, or the Critical zone of the likelihood and impact matrix', overview.screening_queue, 'Add Critical CVEs with EPSS above 4%, from notebook 04'],
+  ];
+  byId('queueDefinitions').innerHTML = queues.map(([name, rule, size, use]) => `<tr><td><b>${name}</b></td><td>${rule}</td><td class="num">${count(size)}</td><td>${use}</td></tr>`).join('');
 }
 
 function applyFilters() {
@@ -832,9 +906,15 @@ function drawQueue() {
   byId('nextBtn').disabled = start + PAGE_SIZE >= filteredRows.length;
 }
 
+function csvValue(value) {
+  let text = value === null || value === undefined ? '' : String(value);
+  // Spreadsheets run text that starts with these characters as a formula. An apostrophe keeps it as text.
+  if (typeof value === 'string' && /^(\s*[=+\-@]|[\t\r])/.test(text)) text = "'" + text;
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
 function downloadCsv(filename, header, rows) {
-  const quote = value => '"' + String(value).replace(/"/g, '""') + '"';
-  const lines = [header, ...rows].map(row => row.map(quote).join(','));
+  const lines = [header, ...rows].map(row => row.map(csvValue).join(','));
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'}));
   link.download = filename;
@@ -843,8 +923,9 @@ function downloadCsv(filename, header, rows) {
 }
 
 function exportCsv() {
-  const header = ['cve_id', 'base_severity', 'base_score', 'epss_score', 'published_date', 'vendor', 'product', 'kev_date_added', 'cisa_due_date', 'known_ransomware_use', 'in_watchlist', 'likelihood_1_5', 'impact_1_5', 'period', 'attack_vector'];
-  downloadCsv(`cyberriskiq_queue_${DATA.snapshot_date}.csv`, header, filteredRows);
+  const header = ['cve_id', 'base_severity', 'base_score', 'epss_score', 'published_date', 'vendor', 'product', 'kev_date_added', 'cisa_due_date', 'known_ransomware_use', 'in_watchlist', 'likelihood_1_5', 'impact_1_5', 'period', 'attack_vector', 'in_screening_queue', 'in_investigation_list'];
+  const rows = filteredRows.map(row => [...row, inInvestigationList(row) ? 1 : 0]);
+  downloadCsv(`cyberriskiq_queue_${DATA.snapshot_date}.csv`, header, rows);
 }
 
 function resetFilters() {
@@ -854,29 +935,36 @@ function resetFilters() {
 }
 
 // ---------- Model results ----------
+// Each ranking has one name and one color. The keys match the two saved report files.
 const STRATEGIES = [
-  {key: 'current_epss_descriptive', name: 'Current EPSS (comparison only)', color: '#a6b4c5'},
-  {key: 'A_full', name: 'Full model, with CVE age', color: '#527bb2'},
-  {key: 'C_technical', name: 'Technical model (retained)', color: '#0d9488'},
-  {key: 'exploitability_within_version', name: 'CVSS exploitability score', color: '#c9a56b'},
-  {key: 'cvss_only', name: 'CVSS score', color: '#dc9639'},
-  {key: 'expected_random', name: 'Random order', color: '#a6b4c5'},
+  {test: 'current_epss_descriptive', development: 'current_epss_descriptive', name: 'Current EPSS, comparator', color: '#1f4e79'},
+  {test: 'full_random_forest', development: 'A_full', name: 'Full RF, with CVE age', color: '#5b8bc4'},
+  {test: 'technical_random_forest', development: 'C_technical', name: 'Technical RF, research model', color: '#0d9488'},
+  {test: null, development: 'exploitability_within_version', name: 'CVSS exploitability subscore', color: '#c9a56b'},
+  {test: 'cvss_only', development: 'cvss_only', name: 'CVSS score', color: '#dc9639'},
+  {test: 'expected_random', development: 'expected_random', name: 'Random order, expected', color: '#a6b4c5'},
 ];
-const capacityRow = (strategy, k) => DATA.models.capacity.find(row => row.strategy === strategy && row.k === k);
+const capacityData = {test: DATA.models.test_capacity, development: DATA.models.capacity};
+const capacityRow = (population, strategy, k) => capacityData[population].find(row => row.strategy === strategy[population] && row.k === k);
+const testSummary = strategy => DATA.models.test.find(row => row.strategy === strategy);
 
 function fillCapacityOptions() {
-  const sizes = [...new Set(DATA.models.capacity.map(row => row.k))].sort((a, b) => a - b);
+  const rows = capacityData[byId('capacityPopulation').value];
+  const sizes = [...new Set(rows.map(row => row.k))].sort((a, b) => a - b);
   byId('capacityK').innerHTML = sizes.map(k => `<option value="${k}" ${k === 1000 ? 'selected' : ''}>Review ${count(k)} CVEs</option>`).join('');
 }
 
 function drawCapacity() {
+  const population = byId('capacityPopulation').value;
   const k = Number(byId('capacityK').value);
-  const reference = capacityRow('A_full', k);
+  const strategies = STRATEGIES.filter(strategy => strategy[population]);
+  const reference = capacityRow(population, strategies[0], k);
   const kevTotal = reference.captured_positives + reference.missed_positives;
-  byId('capacityNote').textContent = `Development data, scored out of fold: ${count(kevTotal)} KEV CVEs. Choose how many CVEs the team can review.`;
-  byId('capacityRows').innerHTML = STRATEGIES.map(strategy => {
-    const row = capacityRow(strategy.key, k);
-    const captured = strategy.key === 'expected_random' ? row.captured_positives.toFixed(1) : count(row.captured_positives);
+  const label = population === 'test' ? 'Historical test' : 'Development data, scored out of fold';
+  byId('capacityNote').textContent = `${label}: ${count(kevTotal)} KEV CVEs. Choose how many CVEs the team can review.`;
+  byId('capacityRows').innerHTML = strategies.map(strategy => {
+    const row = capacityRow(population, strategy, k);
+    const captured = strategy.name.startsWith('Random') ? row.captured_positives.toFixed(1) : count(row.captured_positives);
     return `<tr><td><b>${strategy.name}</b></td>
       <td><div class="bartrack"><div class="barfill" style="width:${row.recall_at_k * 100}%;background:${strategy.color}"></div></div></td>
       <td class="num">${captured}</td><td class="num">${percent(row.recall_at_k)}</td><td class="num">${percent(row.precision_at_k)}</td><td class="num">${row.lift_at_k.toFixed(1)}×</td></tr>`;
@@ -884,31 +972,42 @@ function drawCapacity() {
 }
 
 function drawModel() {
-  const testAt1000 = strategy => DATA.models.test_capacity.find(row => row.strategy === strategy && row.k === 1000);
-  const forest = testAt1000('random_forest'), cvss = testAt1000('cvss_only'), epss = testAt1000('current_epss_descriptive');
-  const kevInTest = forest.captured_positives + forest.missed_positives;
-  byId('modelHeadline').innerHTML = `<b>Retrospective KEV membership, not a forecast.</b> On the test set, reviewing 1,000 CVEs finds ${forest.captured_positives} of ${kevInTest} KEV CVEs with the Phase 2 forest, ${cvss.captured_positives} with CVSS and ${epss.captured_positives} with current EPSS. The retained Phase 3 model is the technical forest. None of these scores is a probability of exploitation in the next 30 or 90 days.`;
-  const names = {constant_prevalence: 'Constant prevalence', cvss_only: 'CVSS only', random_forest: 'Phase 2 random forest', current_epss_descriptive: 'Current EPSS, comparison only'};
-  byId('modelScores').innerHTML = DATA.models.test.map(row => `<tr><td>${names[row.strategy] || escapeHtml(row.strategy)}</td><td class="num">${row.average_precision.toFixed(3)}</td><td class="num">${row.roc_auc.toFixed(3)}</td></tr>`).join('');
+  const atThousand = key => DATA.models.test_capacity.find(row => row.strategy === key && row.k === 1000);
+  const full = testSummary('full_random_forest'), technical = testSummary('technical_random_forest');
+  const captured = key => atThousand(key).captured_positives;
+  byId('modelHeadline').innerHTML = `<b>Retrospective KEV membership, not a forecast.</b> Reviewing 1,000 of ${count(full.rows)} test CVEs finds ${captured('technical_random_forest')} of ${full.positive_count} KEV CVEs with the technical RF, ${captured('full_random_forest')} with the full RF, ${captured('cvss_only')} with CVSS, and ${captured('current_epss_descriptive')} with current EPSS.`;
+  byId('testNote').textContent = `${count(full.rows)} labelled CVEs, ${full.positive_count} on the KEV list. Prevalence ${percent(full.positive_rate, 2)}.`;
+  byId('randomNote').textContent = `KEV membership is extremely rare. A random queue of 1,000 would be expected to contain ${captured('expected_random').toFixed(2)} KEV CVEs, which is 1,000 × prevalence.`;
+  byId('trainingNote').textContent = `The technical RF was trained on ${count(technical.training_rows)} CVEs and the full RF on ${count(full.training_rows)}, with different settings. Use the five-fold results below to compare feature sets.`;
+  const names = {constant_prevalence: 'Constant prevalence', cvss_only: 'CVSS only', technical_random_forest: 'Technical RF, research model', full_random_forest: 'Full RF, with CVE age', current_epss_descriptive: 'Current EPSS, descriptive comparator'};
+  byId('modelScores').innerHTML = DATA.models.test.map(row => {
+    const capacity = atThousand(row.strategy);
+    const cells = capacity
+      ? `<td class="num">${count(capacity.captured_positives)}</td><td class="num">${percent(capacity.recall_at_k)}</td>`
+      : '<td class="num">Not applicable</td><td class="num">Not applicable</td>';
+    return `<tr><td><b>${names[row.strategy]}</b></td><td class="num">${row.average_precision.toFixed(5)}</td><td class="num">${row.roc_auc.toFixed(3)}</td>${cells}</tr>`;
+  }).join('');
 
   const ablation = Object.fromEntries(DATA.models.ablation.map(row => [row.feature_set, row]));
   const score = key => ablation[key].mean_average_precision;
+  const bar = (key, name, color) => ({label: `${name} (± ${ablation[key].std_average_precision.toFixed(3)})`, value: score(key), color});
   drawBars('ablationBars', [
-    {label: 'Full model', value: score('A_full'), color: '#527bb2'},
-    {label: 'Technical: CVSS and CWE', value: score('C_technical'), color: '#0d9488'},
-    {label: 'CVSS fields only', value: score('D_cvss'), color: '#dc9639'},
-    {label: 'Age and year only', value: score('B_temporal'), color: '#a6b4c5'},
+    bar('A_full', 'Full RF', '#5b8bc4'),
+    bar('C_technical', 'Technical RF, CVSS and CWE', '#0d9488'),
+    bar('D_cvss', 'CVSS fields only', '#dc9639'),
+    bar('B_temporal', 'Age and year only', '#a6b4c5'),
   ], {format: value => value.toFixed(3)});
-  byId('ablationNote').innerHTML = `<b>Much of the full model's score depends on CVE age.</b> Without age and year it falls from ${score('A_full').toFixed(3)} to ${score('C_technical').toFixed(3)}. The technical model was kept because it tests technical signal rather than time on the list. Weakness (CWE) data lifts CVSS fields from ${score('D_cvss').toFixed(3)} to ${score('C_technical').toFixed(3)}.`;
+  byId('ablationNote').innerHTML = `<b>Age and year matter, but not alone.</b> On their own they reach only ${score('B_temporal').toFixed(3)}. The technical set removes them and adds two CVSS subscores, so the gap from ${score('A_full').toFixed(3)} to ${score('C_technical').toFixed(3)} is not purely temporal. Adding weakness (CWE) fields to the same CVSS fields lifts the score from ${score('D_cvss').toFixed(3)} to ${score('C_technical').toFixed(3)}. The technical RF is kept because it fits the research question, not because it generalizes better.`;
 
   const cohortValues = strategy => DATA.models.cohorts.filter(row => row.strategy === strategy);
-  const full = cohortValues('A_full'), technical = cohortValues('C_technical');
-  drawColumns('cohortChart', full.map(row => row.cohort), [
-    {name: 'full model', color: '#527bb2', values: full.map(row => row.average_precision)},
-    {name: 'technical model', color: '#0d9488', values: technical.map(row => row.average_precision)},
+  const fullCohorts = cohortValues('A_full'), technicalCohorts = cohortValues('C_technical');
+  drawColumns('cohortChart', fullCohorts.map(row => row.cohort), [
+    {name: 'full RF', color: '#5b8bc4', values: fullCohorts.map(row => row.average_precision)},
+    {name: 'technical RF', color: '#0d9488', values: technicalCohorts.map(row => row.average_precision)},
   ], {format: value => value.toFixed(2), label: 'Average Precision by publication period'});
-  const newest = full.length - 1;
-  byId('cohortNote').innerHTML = `<b>Both models are weak on recent CVEs.</b> For ${full[newest].cohort}, Average Precision is ${full[newest].average_precision.toFixed(3)} for the full model and ${technical[newest].average_precision.toFixed(3)} for the technical model. Do not use either one to prioritise new CVEs.`;
+  byId('cohortRows').innerHTML = fullCohorts.map(row => `<tr><td>${row.cohort}</td><td class="num">${count(row.cves)}</td><td class="num">${count(row.kev_count)}</td><td class="num">${percent(row.kev_rate, 2)}</td></tr>`).join('');
+  const newest = fullCohorts.length - 1;
+  byId('cohortNote').innerHTML = `For ${fullCohorts[newest].cohort}, Average Precision is ${fullCohorts[newest].average_precision.toFixed(3)} for the full RF and ${technicalCohorts[newest].average_precision.toFixed(3)} for the technical RF. Older CVEs also had a different opportunity to enter KEV. <b>Do not use either model to prioritize new CVEs.</b>`;
 }
 
 // ---------- Vendors, CWE and coverage ----------
@@ -929,33 +1028,54 @@ function drawWeaknessesAndCoverage() {
     {label: 'Product (CPE)', value: overview.with_cpe / overview.scored, color: '#0d9488'},
   ], {max: 1, format: value => percent(value)});
   byId('kevVersion').textContent = DATA.kev_version;
+  byId('kevMatched').textContent = count(overview.kev);
 }
 
 function drawExplain() {
-  drawBars('explainBars', DATA.models.permutation.map(row => ({label: readable(row.feature), value: row.importance_mean, color: '#527bb2'})), {format: value => value.toFixed(3)});
-  byId('explainNote').innerHTML = '<b>Age and publication year lead this table.</b> That fits a retrospective KEV snapshot. The technical model was retained because it tests vulnerability fields rather than time on the list. EPSS stays outside the model.';
+  const temporalFields = ['vulnerability_age_days', 'published_year'];
+  const names = {vulnerability_age_days: 'CVE age', published_year: 'Publication year', cwe_count: 'Number of weaknesses (CWE)', has_cwe_placeholder: 'Weakness not specified', integrity_impact: 'Integrity impact', confidentiality_impact: 'Confidentiality impact', availability_impact: 'Availability impact', base_score: 'CVSS base score', user_interaction_model: 'User interaction', privileges_required_model: 'Privileges required'};
+  drawBars('explainBars', DATA.models.permutation.map(row => ({
+    label: names[row.feature] || readable(row.feature),
+    value: row.importance_mean,
+    color: temporalFields.includes(row.feature) ? '#d18b29' : '#5b8bc4',
+  })), {format: value => value.toFixed(3)});
+  byId('explainNote').innerHTML = '<b>Shuffling age and year together removes 0.154 of the 0.171 baseline.</b> Older CVEs had more time to enter the KEV snapshot, so part of this score reflects history. The number of weaknesses also ranks high, which is technical information.';
 }
 
 function drawPolicy() {
-  byId('policyText').innerHTML = `<p><b>Watchlist.</b> KEV, or High/Critical with EPSS of at least 10%. The investigation list is wider: every KEV CVE and every CVE with EPSS of at least 10%.</p>
-    <p class="gap-top"><b>Scoring.</b> Risk = likelihood × impact, each from 1 to 5. Low is 1-4, Medium is 5-14, Critical is 15-25. Score 5 is Medium.</p>
-    <p class="gap-top"><b>Appetite.</b> An open risk is above appetite when its residual score is 15 or more. This is a project rule.</p>
-    <p class="gap-top"><b>Inherent and residual.</b> Inherent scores describe the risk before controls. Residual scores must be assessed. They are not calculated from a control-effectiveness percentage.</p>
-    <p class="gap-top"><b>Open.</b> Any status other than Closed. Accepted risks remain open.</p>
-    <p class="gap-top"><b>Overdue.</b> An open risk that is not Accepted, with a due date before the snapshot. Records without a due date are excluded, and the denominator is shown.</p>
-    <p class="gap-top"><b>Completion.</b> Closed records divided by all records. Accepted is not counted as completed remediation. On-time completion needs both a due date and a completion date.</p>
-    <p class="gap-top"><b>Review.</b> Accepted risks need a review date. A review within 30 days, or already past, needs attention.</p>
-    <p class="gap-top"><b>Identify, analyse, evaluate, treat, monitor.</b> Identify from inventory, incidents, assessments, and compliance evidence. Analyse with the 1-5 scales. Evaluate on the matrix. Treat with Mitigate, Avoid, Transfer, or Accept. Monitor with the source recorded on the risk. Public CVE matrices stay on the vulnerability landscape.</p>
-    <p class="gap-top"><b>Escalation.</b> Leadership attention covers critical residual risks without a plan, risks above appetite, overdue treatments, missing owners, blocked treatments, and acceptances due for review.</p>`;
+  byId('policyText').innerHTML = `<p><b>Which signals decide the order.</b> CISA KEV is confirmed exploitation. EPSS is the probability of exploitation in the next 30 days. CVSS is technical severity. The custom Random Forest does not enter any queue. This is a deliberate product decision, because the study did not show an operational gain over EPSS.</p>
+    <p class="gap-top"><b>No combined score.</b> KEV, EPSS, CVSS, and the model score are never added or multiplied into one ranking. They measure different things.</p>
+    <p class="gap-top"><b>Watchlist.</b> KEV, or High/Critical with EPSS of at least 10%.</p>
+    <p class="gap-top"><b>Investigation List.</b> KEV, or EPSS of at least 10% at any severity.</p>
+    <p class="gap-top"><b>Screening Queue.</b> KEV, or the Critical zone of the public likelihood and impact matrix. EPSS bands stand in for likelihood and CVSS severity for impact. The zone is a filter, not a ranking score.</p>
+    <p class="gap-top"><b>Risk register scoring.</b> Risk = likelihood × impact, each from 1 to 5. Low is 1-4, Medium is 5-14, Critical is 15-25.</p>
+    <p class="gap-top"><b>Inherent and residual.</b> Inherent scores describe the risk before controls. Residual scores must be assessed. A score copied from an older record stays visible, is marked Not assessed, and is left out of residual KPIs and the residual matrix.</p>
+    <p class="gap-top"><b>Appetite.</b> An open risk is above appetite when its assessed residual score reaches the selected threshold. The default is 15, which matches Critical.</p>
+    <p class="gap-top"><b>Three dates.</b> The data snapshot dates the public CVE data. The last register review is the newest review date on any record. The operational date decides what is overdue, upcoming, or due for review.</p>
+    <p class="gap-top"><b>Open.</b> Any status other than Closed. Accepted and Blocked risks stay open.</p>
+    <p class="gap-top"><b>Overdue.</b> Open, not Accepted, with a due date before the operational date. Records without a due date are excluded, and the denominator is shown.</p>
+    <p class="gap-top"><b>Risk closure.</b> Closed records divided by all records. <b>Completed remediation</b> is narrower: Closed, treated by Mitigate or Avoid, with a completion date. On-time completion needs both a due date and a completion date.</p>
+    <p class="gap-top"><b>Review.</b> Accepted risks need a review date. A review within 30 days, already past, or missing needs attention.</p>
+    <p class="gap-top"><b>Escalation.</b> Leadership attention covers critical residual risks without a plan, risks above appetite, overdue treatments, missing owners, blocked treatments, acceptances due for review, and residual scores that were never assessed.</p>`;
 }
 
 // ---------- Risk policy and register ----------
-const POLICY = {
-  appetiteScore: 15,
-  reviewDays: 30,
-  snapshot: DATA.snapshot_date,
-  watchlist: 'KEV, or High/Critical with EPSS of at least 10%',
-};
+const REVIEW_DAYS = 30;
+const TODAY = localIsoDate(new Date());
+
+function localIsoDate(date) {
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+}
+function addDays(iso, days) {
+  const date = new Date(iso + 'T00:00:00Z');
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+// The operational date decides what is overdue, upcoming, or due for review.
+function operationalDate() { return byId('asOfDate').value || TODAY; }
+function appetiteScore() { return Number(byId('appetiteScore').value); }
+
 const RISK_TYPES = ['Operational', 'Technical/IT', 'Strategic', 'Compliance', 'Reputational', 'Physical'];
 const LIKELIHOODS = ['Rare', 'Unlikely', 'Possible', 'Likely', 'Almost certain'];
 const IMPACTS = ['Negligible', 'Minor', 'Moderate', 'Major', 'Catastrophic'];
@@ -963,12 +1083,25 @@ const TREATMENTS = ['Mitigate', 'Avoid', 'Transfer', 'Accept'];
 const STATUSES = ['Plan or action identified', 'Mitigation in progress', 'Under review', 'Blocked', 'Accepted', 'Closed'];
 const MONITORS = ['Not set', 'Log analysis', 'Vulnerability scanning', 'Patch management', 'Configuration management', 'IDS/IPS monitoring', 'Endpoint security logs'];
 const STORAGE_KEY = 'cyberriskiq-risk-register-v1';
-const EXAMPLE_RISKS = [
-  {id: 'RISK-001', description: 'Unauthorized access to HR records', asset: 'HR System', type: 'Technical/IT', likelihood: 3, impact: 4, owner: 'HR Manager', treatment: 'Mitigate', plan: 'Implement role-based access control', status: 'Plan or action identified', monitor: 'Not set', example: true},
-  {id: 'RISK-002', description: 'Ransomware attack on main file server', asset: 'File Server', type: 'Technical/IT', likelihood: 4, impact: 5, owner: 'IT Security Lead', treatment: 'Mitigate', plan: 'Regular backups and endpoint protection', status: 'Mitigation in progress', monitor: 'Not set', example: true},
-  {id: 'RISK-003', description: 'Outdated software on employee systems', asset: 'Employee Workstations', type: 'Technical/IT', likelihood: 2, impact: 3, owner: 'IT Support', treatment: 'Accept', plan: 'Risk unlikely to materialize and not damaging', status: 'Accepted', monitor: 'Not set', example: true},
-  {id: 'RISK-004', description: 'Data breach due to third-party vendor', asset: 'Customer Database', type: 'Strategic', likelihood: 4, impact: 5, owner: 'Vendor Manager', treatment: 'Transfer', plan: 'Buy cyber insurance', status: 'Under review', monitor: 'Not set', example: true},
-];
+// Invented records that show the workflow. Dates are relative to today so the demo never looks stale.
+const DEMO_RISKS = [
+  {id: 'DEMO-01', description: 'Unauthorized access to employee records', asset: 'HR system', business_unit: 'Human Resources', type: 'Technical/IT', owner: 'HR Manager', treatment_owner: 'Identity Lead', inherent_likelihood: 4, inherent_impact: 4, residual_likelihood: 3, residual_impact: 4, residual_assessed: true, controls: 'Named accounts and quarterly access review', consequences: 'Privacy breach and regulatory notification', treatment: 'Mitigate', plan: 'Move access to role-based groups', status: 'Mitigation in progress', due_date: addDays(TODAY, 21), last_review: addDays(TODAY, -20), monitor: 'Log analysis'},
+  {id: 'DEMO-02', description: 'Ransomware on the shared file server', asset: 'File server', business_unit: 'IT Operations', type: 'Technical/IT', owner: 'IT Security Lead', treatment_owner: 'Infrastructure Lead', inherent_likelihood: 4, inherent_impact: 5, residual_likelihood: 3, residual_impact: 5, residual_assessed: true, controls: 'Endpoint protection and daily backups', consequences: 'Loss of shared files and several days of disruption', treatment: 'Mitigate', plan: 'Test an offline restore and remove shared administrator rights', status: 'Mitigation in progress', due_date: addDays(TODAY, -12), last_review: addDays(TODAY, -35), monitor: 'Endpoint security logs'},
+  {id: 'DEMO-03', description: 'Remote access appliance runs an unsupported version', asset: 'VPN appliance', business_unit: 'IT Operations', type: 'Technical/IT', owner: 'Network Manager', treatment_owner: 'Network Manager', inherent_likelihood: 5, inherent_impact: 5, residual_likelihood: 4, residual_impact: 4, residual_assessed: true, controls: 'Multi-factor login and restricted management access', consequences: 'Direct entry point to the internal network', treatment: 'Avoid', plan: 'Replace the appliance. Blocked by the supplier delivery date', status: 'Blocked', due_date: addDays(TODAY, -5), last_review: addDays(TODAY, -10), monitor: 'Vulnerability scanning'},
+  {id: 'DEMO-04', description: 'Supplier breach exposes customer data', asset: 'Customer database', business_unit: 'Procurement', type: 'Strategic', owner: 'Vendor Manager', treatment_owner: 'Legal Counsel', inherent_likelihood: 4, inherent_impact: 4, residual_likelihood: 3, residual_impact: 4, residual_assessed: true, controls: 'Supplier questionnaire and data processing agreement', consequences: 'Customer notification and contract penalties', treatment: 'Transfer', plan: 'Add a breach notification clause and confirm insurance cover', status: 'Under review', due_date: addDays(TODAY, 45), last_review: addDays(TODAY, -25), monitor: 'Not set'},
+  {id: 'DEMO-05', description: 'Outdated software on isolated workstations', asset: 'Training room workstations', business_unit: 'Operations', type: 'Technical/IT', owner: 'IT Support Manager', treatment_owner: 'IT Support Manager', inherent_likelihood: 2, inherent_impact: 3, residual_likelihood: 2, residual_impact: 3, residual_assessed: true, controls: 'No internet access and no sensitive data', consequences: 'Short training interruption', treatment: 'Accept', plan: 'Keep until the planned hardware refresh', status: 'Accepted', last_review: addDays(TODAY, -75), next_review: addDays(TODAY, 14), monitor: 'Configuration management', acceptance_rationale: 'Replacement cost is higher than the expected impact', acceptance_approval: 'Operations Director'},
+  {id: 'DEMO-06', description: 'Payment records kept longer than the retention policy', asset: 'Finance archive', business_unit: 'Finance', type: 'Compliance', owner: 'Finance Controller', treatment_owner: 'Records Manager', inherent_likelihood: 3, inherent_impact: 4, residual_likelihood: 3, residual_impact: 4, residual_assessed: false, controls: 'Retention policy, not enforced by the system', consequences: 'Audit finding and possible fine', treatment: 'Mitigate', plan: 'Set automatic deletion rules', status: 'Plan or action identified', due_date: addDays(TODAY, 30), monitor: 'Not set'},
+  {id: 'DEMO-07', description: 'Cloud storage has no access logging', asset: 'Analytics storage', business_unit: 'Data Platform', type: 'Technical/IT', owner: '', treatment_owner: '', inherent_likelihood: 3, inherent_impact: 4, residual_likelihood: 3, residual_impact: 4, residual_assessed: false, controls: 'Private network access only', consequences: 'A leak could not be investigated', treatment: 'Mitigate', plan: 'Enable access logs and keep them for one year', status: 'Plan or action identified', due_date: addDays(TODAY, 10), monitor: 'Log analysis'},
+  {id: 'DEMO-08', description: 'Phishing leads to mailbox takeover', asset: 'Corporate email', business_unit: 'IT Operations', type: 'Technical/IT', owner: 'IT Security Lead', treatment_owner: 'Identity Lead', inherent_likelihood: 5, inherent_impact: 3, residual_likelihood: 2, residual_impact: 3, residual_assessed: true, controls: 'Phishing-resistant login for all staff', consequences: 'Payment fraud and data exposure', treatment: 'Mitigate', plan: 'Finish the login rollout', status: 'Closed', due_date: addDays(TODAY, -10), completed_date: addDays(TODAY, -15), last_review: addDays(TODAY, -15), monitor: 'Log analysis'},
+  {id: 'DEMO-09', description: 'Shared administrator account on the finance database', asset: 'Finance database', business_unit: 'Finance', type: 'Operational', owner: 'Finance Controller', treatment_owner: 'Database Lead', inherent_likelihood: 3, inherent_impact: 5, residual_likelihood: 2, residual_impact: 4, residual_assessed: true, controls: 'Named administrator accounts with session recording', consequences: 'Changes could not be traced to a person', treatment: 'Mitigate', plan: 'Retire the shared account', status: 'Closed', due_date: addDays(TODAY, -30), completed_date: addDays(TODAY, -20), last_review: addDays(TODAY, -20), monitor: 'Log analysis'},
+  {id: 'DEMO-10', description: 'Server room depends on one power feed', asset: 'Server room', business_unit: 'Facilities', type: 'Physical', owner: 'Facilities Manager', treatment_owner: 'Facilities Manager', inherent_likelihood: 3, inherent_impact: 5, residual_likelihood: 2, residual_impact: 5, residual_assessed: true, controls: 'Battery backup for 30 minutes', consequences: 'Full outage of on-site systems', treatment: 'Mitigate', plan: 'Install a second power feed', status: 'Mitigation in progress', due_date: addDays(TODAY, 60), last_review: addDays(TODAY, -40), monitor: 'Not set'},
+  {id: 'DEMO-11', description: 'Support portal outage reduces customer trust', asset: 'Support portal', business_unit: 'Customer Service', type: 'Reputational', owner: 'Service Manager', treatment_owner: 'Service Manager', inherent_likelihood: 3, inherent_impact: 3, residual_likelihood: 2, residual_impact: 2, residual_assessed: true, controls: 'Status page and telephone fallback', consequences: 'Complaints and slower response', treatment: 'Accept', plan: 'No further action while the fallback works', status: 'Accepted', last_review: addDays(TODAY, -97), next_review: addDays(TODAY, -7), monitor: 'Not set', acceptance_rationale: 'The fallback keeps the service available', acceptance_approval: 'Service Director'},
+  {id: 'DEMO-12', description: 'Plant controllers are reachable from the office network', asset: 'Production line controllers', business_unit: 'Manufacturing', type: 'Operational', owner: 'Plant Manager', treatment_owner: 'Plant Manager', inherent_likelihood: 4, inherent_impact: 5, residual_likelihood: 3, residual_impact: 5, residual_assessed: true, controls: 'Firewall rules without regular review', consequences: 'Production stop and a safety concern', treatment: 'Mitigate', plan: '', status: 'Under review', last_review: addDays(TODAY, -8), monitor: 'Not set'},
+].map(risk => ({...risk, example: true}));
+const DRILL_NAMES = {
+  open: 'Open risks', critical: 'Critical residual risks', appetite: 'Above appetite', overdue: 'Overdue treatments', attention: 'Needs attention',
+  noplan: 'Critical without a plan', noowner: 'Without an owner', blocked: 'Blocked', review: 'Acceptance review', pending: 'Residual assessment pending', closed: 'Closed risks',
+};
 const PAGE_ALIASES = {'risk-tracker': 'risk-management', health: 'quality'};
 let risks = loadRisks();
 let riskPage = 0;
@@ -985,24 +1118,30 @@ function levelOf(score) {
 function inherentScore(risk) { return risk.inherent_likelihood * risk.inherent_impact; }
 function residualScore(risk) { return risk.residual_likelihood * risk.residual_impact; }
 function isOpen(risk) { return risk.status !== 'Closed'; }
-function aboveAppetite(risk) { return isOpen(risk) && residualScore(risk) >= POLICY.appetiteScore; }
-function missingOwner(risk) { return isOpen(risk) && !String(risk.owner || '').trim(); }
-function hasDueDate(risk) { return Boolean(risk.due_date); }
-function isOverdue(risk) {
-  return isOpen(risk) && risk.status !== 'Accepted' && hasDueDate(risk) && risk.due_date < POLICY.snapshot;
+function isAssessed(risk) { return risk.residual_assessed === true; }
+function residualPending(risk) { return isOpen(risk) && !isAssessed(risk); }
+function residualLevel(risk) { return isAssessed(risk) ? levelOf(residualScore(risk)) : 'Not assessed'; }
+function levelBadge(risk) {
+  const level = residualLevel(risk);
+  return `<span class="level ${isAssessed(risk) ? level.toLowerCase() : 'pending'}">${level}</span>`;
 }
+function criticalResidual(risk) { return isOpen(risk) && residualLevel(risk) === 'Critical'; }
+function aboveAppetite(risk) { return isOpen(risk) && isAssessed(risk) && residualScore(risk) >= appetiteScore(); }
+function missingPlan(risk) { return criticalResidual(risk) && !String(risk.plan || '').trim(); }
+function missingOwner(risk) { return isOpen(risk) && !String(risk.owner || '').trim(); }
+function hasOpenDeadline(risk) { return isOpen(risk) && risk.status !== 'Accepted' && Boolean(risk.due_date); }
+function isOverdue(risk) { return hasOpenDeadline(risk) && risk.due_date < operationalDate(); }
+function isUpcoming(risk) { return hasOpenDeadline(risk) && risk.due_date >= operationalDate(); }
 function reviewDue(risk) {
-  if (risk.status !== 'Accepted' || !risk.next_review) return false;
-  const days = (Date.parse(risk.next_review) - Date.parse(POLICY.snapshot)) / 86400000;
-  return days <= POLICY.reviewDays;
+  if (risk.status !== 'Accepted') return false;
+  return !risk.next_review || risk.next_review <= addDays(operationalDate(), REVIEW_DAYS);
+}
+function completedRemediation(risk) {
+  return risk.status === 'Closed' && ['Mitigate', 'Avoid'].includes(risk.treatment) && Boolean(risk.completed_date);
 }
 function needsAttention(risk) {
-  return isOpen(risk) && (
-    (levelOf(residualScore(risk)) === 'Critical' && !String(risk.plan || '').trim())
-    || aboveAppetite(risk) || isOverdue(risk) || missingOwner(risk)
-    || risk.status === 'Blocked' || reviewDue(risk)
-    || (risk.status === 'Accepted' && !risk.next_review)
-  );
+  return missingPlan(risk) || aboveAppetite(risk) || isOverdue(risk) || missingOwner(risk)
+    || risk.status === 'Blocked' || reviewDue(risk) || residualPending(risk);
 }
 function migrateRisk(risk) {
   const likelihood = Number(risk.inherent_likelihood || risk.likelihood || 3);
@@ -1019,6 +1158,8 @@ function migrateRisk(risk) {
     residual_likelihood: residualLikelihood,
     residual_impact: residualImpact,
     residual_assessed: risk.residual_assessed === true,
+    // The first version marked a demo record as assessed on every edit, so that flag also means edited.
+    edited: risk.edited === true || (risk.example === true && String(risk.id).startsWith('RISK-') && risk.residual_assessed === true),
     treatment_owner: risk.treatment_owner || risk.owner || '',
     due_date: risk.due_date || '',
     completed_date: risk.completed_date || '',
@@ -1034,13 +1175,27 @@ function migrateRisk(risk) {
   };
 }
 function loadRisks() {
+  let stored = null;
+  try { stored = localStorage.getItem(STORAGE_KEY); }
+  catch (error) { return DEMO_RISKS.map(migrateRisk); }
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = JSON.parse(stored);
     if (Array.isArray(saved)) return saved.map(migrateRisk);
   } catch (error) {
-    console.warn('The saved risk register could not be read.', error);
+    // Keep the unreadable text, so the next save cannot destroy it.
+    localStorage.setItem(STORAGE_KEY + '-unreadable', stored);
+    console.warn('The saved risk register could not be read. A copy was kept.', error);
   }
-  return EXAMPLE_RISKS.map(risk => migrateRisk(risk));
+  return DEMO_RISKS.map(migrateRisk);
+}
+function restoreDemo() {
+  const kept = risks.filter(risk => risk.example !== true || risk.edited);
+  const demo = DEMO_RISKS.map(migrateRisk).filter(record => !kept.some(risk => risk.id === record.id));
+  const message = `Restore ${demo.length} synthetic demo records? ${kept.length} records you added or edited will stay unchanged.`;
+  if (!confirm(message)) return;
+  risks = [...kept, ...demo];
+  saveRisks();
+  clearRiskFilters();
 }
 function saveRisks() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(risks)); }
@@ -1056,7 +1211,7 @@ function scopedRisks() {
     const text = `${risk.id} ${risk.description} ${risk.asset} ${risk.owner} ${risk.cve_id}`.toLowerCase();
     return (unit === 'all' || risk.business_unit === unit)
       && (owner === 'all' || risk.owner === owner)
-      && (level === 'all' || levelOf(residualScore(risk)) === level)
+      && (level === 'all' || residualLevel(risk) === level)
       && (status === 'all' || risk.status === status)
       && (treatment === 'all' || risk.treatment === treatment)
       && (!byId('fOverdue').checked || isOverdue(risk))
@@ -1065,56 +1220,54 @@ function scopedRisks() {
       && matchesDrill(risk);
   });
 }
-function matchesDrill(risk) {
-  if (!drill) return true;
-  if (drill === 'open') return isOpen(risk);
-  if (drill === 'critical') return isOpen(risk) && levelOf(residualScore(risk)) === 'Critical';
-  if (drill === 'appetite') return aboveAppetite(risk);
-  if (drill === 'overdue') return isOverdue(risk);
-  if (drill === 'attention') return needsAttention(risk);
-  if (drill === 'noplan') return isOpen(risk) && levelOf(residualScore(risk)) === 'Critical' && !String(risk.plan || '').trim();
-  if (drill === 'noowner') return missingOwner(risk);
-  if (drill === 'blocked') return isOpen(risk) && risk.status === 'Blocked';
-  if (drill === 'review') return reviewDue(risk) || (risk.status === 'Accepted' && !risk.next_review);
-  if (drill === 'unowned') return isOpen(risk) && risk.business_unit === 'Not set';
-  if (drill.startsWith('cell:')) {
-    const [, kind, likelihood, impact] = drill.split(':');
-    const left = kind === 'inherent' ? risk.inherent_likelihood : risk.residual_likelihood;
-    const right = kind === 'inherent' ? risk.inherent_impact : risk.residual_impact;
-    return isOpen(risk) && left === Number(likelihood) && right === Number(impact);
+function matchesDrill(risk, name = drill) {
+  if (!name) return true;
+  if (name.startsWith('cell:')) {
+    const [, kind, likelihood, impact] = name.split(':');
+    if (kind === 'residual' && !isAssessed(risk)) return false;
+    return isOpen(risk) && risk[kind + '_likelihood'] === Number(likelihood) && risk[kind + '_impact'] === Number(impact);
   }
-  return true;
+  const rules = {
+    open: isOpen, critical: criticalResidual, appetite: aboveAppetite, overdue: isOverdue, attention: needsAttention,
+    noplan: missingPlan, noowner: missingOwner, blocked: item => item.status === 'Blocked', review: reviewDue,
+    pending: residualPending, closed: item => item.status === 'Closed',
+  };
+  return rules[name](risk);
 }
 function fillSelect(id, values, allLabel) {
   const current = byId(id).value;
   byId(id).innerHTML = `<option value="all">${allLabel}</option>` + values.map(value => `<option>${escapeHtml(value)}</option>`).join('');
   byId(id).value = values.includes(current) ? current : 'all';
 }
-function drawOrgOverview() {
-  const open = risks.filter(isOpen);
-  const critical = open.filter(risk => levelOf(residualScore(risk)) === 'Critical');
-  const appetite = open.filter(aboveAppetite);
-  const dated = open.filter(risk => risk.status !== 'Accepted' && hasDueDate(risk));
+function registerCards(rows) {
+  const open = rows.filter(isOpen);
+  const assessed = open.filter(isAssessed);
+  const dated = open.filter(hasOpenDeadline);
   const overdue = dated.filter(isOverdue);
-  const noOwner = open.filter(missingOwner);
-  const review = risks.filter(risk => reviewDue(risk) || (risk.status === 'Accepted' && !risk.next_review));
-  const overdueValue = dated.length ? count(overdue.length) : 'Unavailable';
-  const overdueNote = dated.length ? `${count(overdue.length)} of ${count(dated.length)} open dated actions` : 'No open risk has a due date';
-  byId('orgNote').textContent = risks.some(risk => risk.example)
-    ? 'Example register stored in this browser. These are not measured company risks.'
-    : 'Calculated only from the risk register stored in this browser.';
+  const pending = open.length - assessed.length;
+  const statusCount = status => open.filter(risk => risk.status === status).length;
+  const active = open.length - statusCount('Accepted') - statusCount('Blocked');
+  return {
+    open: {label: 'Open risks', value: count(open.length), note: `${active} active, ${statusCount('Blocked')} blocked, ${statusCount('Accepted')} accepted`, drill: 'open'},
+    critical: {label: 'Critical residual risks', value: count(assessed.filter(criticalResidual).length), note: `Of ${count(assessed.length)} open and assessed`, tone: 'red', drill: 'critical'},
+    appetite: {label: 'Above risk appetite', value: count(assessed.filter(aboveAppetite).length), note: `Residual score of ${appetiteScore()} or more`, tone: 'red', drill: 'appetite'},
+    pending: {label: 'Residual assessment pending', value: count(pending), note: `Of ${count(open.length)} open risks. Not in residual KPIs`, tone: pending ? 'amber' : '', drill: 'pending'},
+    overdue: {label: 'Overdue treatments', value: dated.length ? count(overdue.length) : 'Unavailable', note: dated.length ? `Of ${count(dated.length)} open with a due date` : 'No open treatment has a due date', tone: overdue.length ? 'red' : '', off: !dated.length, drill: 'overdue'},
+  };
+}
+function drawOrgOverview() {
+  const cards = registerCards(risks);
+  const review = risks.filter(reviewDue);
+  const source = risks.some(risk => risk.example) ? 'Includes synthetic demo records. These are not measured company risks.' : 'Calculated only from the register stored in this browser.';
+  byId('orgNote').textContent = `${source} Operational date: ${longDate(operationalDate())}.`;
   byId('orgKpis').innerHTML = [
-    {label: 'Open risks', value: count(open.length), note: `${count(risks.length - open.length)} closed`, drill: 'open'},
-    {label: 'Critical residual risks', value: count(critical.length), note: 'Open, residual score 15 or more', tone: 'red', drill: 'critical'},
-    {label: 'Above risk appetite', value: count(appetite.length), note: 'Same project line as Critical', tone: 'red', drill: 'appetite'},
-    {label: 'Overdue treatments', value: overdueValue, note: overdueNote, tone: overdue.length ? 'red' : '', off: !dated.length, drill: 'overdue'},
-    {label: 'Without an owner', value: count(noOwner.length), note: 'Open risks', tone: noOwner.length ? 'amber' : '', drill: 'noowner'},
-    {label: 'Requiring review', value: count(review.length), note: 'Accepted, review due or missing', tone: 'amber', drill: 'review'},
+    cards.open, cards.critical, cards.appetite, cards.pending, cards.overdue,
+    {label: 'Acceptances to review', value: count(review.length), note: 'Due in 30 days, past, or not set', tone: 'amber', drill: 'review'},
   ].map(kpiCard).join('');
   const insights = [
-    [`${count(overview.watchlist)}`, 'Watchlist CVEs', 'Public investigation priority. Not a count of company assets.'],
-    [`${count(overview.kev_below_high)}`, 'KEV below High', 'A severity-only review would miss these confirmed CVEs.'],
-    [`${count(critical.length)}`, 'Critical residual risks', risks.some(risk => !risk.residual_assessed) ? 'Some residual scores were copied from the earlier single score.' : 'From assessed residual scores.'],
+    [count(overview.watchlist), 'Watchlist CVEs', 'Public investigation priority. Not a count of company assets.'],
+    [count(overview.kev_below_high), 'KEV below High', 'A severity-only review would miss these confirmed CVEs.'],
+    [count(risks.filter(criticalResidual).length), 'Critical residual risks', 'From assessed residual scores only.'],
   ];
   byId('executiveInsights').innerHTML = insights.map(([value, title, text]) => `<div class="insight"><strong>${value}</strong><div><b>${title}</b>${text}</div></div>`).join('');
 }
@@ -1127,8 +1280,9 @@ function drawBarsOrEmpty(id, rows) {
   if (!rows.length) { byId(id).innerHTML = '<p class="sub">No records in the current filter.</p>'; return; }
   drawBars(id, rows);
 }
-function matrixHtml(kind, rows) {
-  let html = `<table class="risk-matrix"><thead><tr><th></th><th class="axis" colspan="5">${kind === 'inherent' ? 'Inherent' : 'Residual'} impact</th></tr><tr><th>L</th>${IMPACTS.map((name, index) => `<th>${index + 1}</th>`).join('')}</tr></thead><tbody>`;
+function matrixHtml(kind, openRows) {
+  const rows = kind === 'residual' ? openRows.filter(isAssessed) : openRows;
+  let html = `<div class="table-wrap"><table class="risk-matrix"><thead><tr><th></th><th class="axis" colspan="5">${kind === 'inherent' ? 'Inherent' : 'Residual'} impact</th></tr><tr><th>L</th>${IMPACTS.map((name, index) => `<th>${index + 1}</th>`).join('')}</tr></thead><tbody>`;
   for (let likelihood = 5; likelihood >= 1; likelihood--) {
     html += `<tr><th>${likelihood}</th>`;
     for (let impact = 1; impact <= 5; impact++) {
@@ -1138,12 +1292,18 @@ function matrixHtml(kind, rows) {
     }
     html += '</tr>';
   }
-  return html + '</tbody></table>';
+  return html + '</tbody></table></div>';
+}
+function drawDeadlines(id, rows, emptyText) {
+  const sorted = [...rows].sort((a, b) => a.due_date.localeCompare(b.due_date)).slice(0, 5);
+  byId(id).innerHTML = sorted.length
+    ? '<table class="data-table"><tbody>' + sorted.map(risk => `<tr><td><button class="link-btn" data-open="${escapeHtml(risk.id)}">${escapeHtml(risk.id)}</button></td><td>${escapeHtml(risk.description)}</td><td>${escapeHtml(risk.treatment_owner || 'No treatment owner')}</td><td class="date">${escapeHtml(risk.due_date)}</td></tr>`).join('') + '</tbody></table>'
+    : `<p class="sub">${emptyText}</p>`;
 }
 function drawRiskPage() {
   fillSelect('fUnit', [...new Set(risks.map(risk => risk.business_unit))].sort(), 'All business units');
   fillSelect('fOwner', [...new Set(risks.map(risk => risk.owner).filter(Boolean))].sort(), 'All owners');
-  fillSelect('fLevel', ['Low', 'Medium', 'Critical'], 'All levels');
+  fillSelect('fLevel', ['Low', 'Medium', 'Critical', 'Not assessed'], 'All residual levels');
   fillSelect('fStatus', STATUSES, 'All statuses');
   fillSelect('fTreatment', TREATMENTS, 'All treatments');
   const previousDrill = drill;
@@ -1151,72 +1311,77 @@ function drawRiskPage() {
   const visible = scopedRisks();
   drill = previousDrill;
   const open = visible.filter(isOpen);
-  const closed = visible.filter(risk => risk.status === 'Closed');
+  const closed = visible.filter(risk => !isOpen(risk));
   const datedClosed = closed.filter(risk => risk.due_date && risk.completed_date);
   const onTime = datedClosed.filter(risk => risk.completed_date <= risk.due_date);
+  const remediated = visible.filter(completedRemediation);
+  const reviews = risks.map(risk => risk.last_review).filter(Boolean).sort();
+  byId('registerDates').innerHTML = `<span>Public data snapshot <b>${longDate(DATA.snapshot_date)}</b></span>
+    <span>Last register review <b>${reviews.length ? longDate(reviews[reviews.length - 1]) : 'Not recorded'}</b></span>
+    <span>Operational date <b>${longDate(operationalDate())}</b>${operationalDate() === TODAY ? ', today' : ', selected'}</span>`;
   byId('sampleNotice').hidden = !risks.some(risk => risk.example);
+  const cards = registerCards(visible);
   byId('trackerKpis').innerHTML = [
-    {label: 'Open risks', value: count(open.length), note: 'Status is not Closed', drill: 'open'},
-    {label: 'Critical residual', value: count(open.filter(risk => levelOf(residualScore(risk)) === 'Critical').length), note: 'Open residual score 15 or more', tone: 'red', drill: 'critical'},
-    {label: 'Above appetite', value: count(open.filter(aboveAppetite).length), note: 'Project appetite, residual 15 or more', tone: 'red', drill: 'appetite'},
-    {label: 'Overdue', value: open.some(risk => risk.status !== 'Accepted' && risk.due_date) ? count(open.filter(isOverdue).length) : 'Unavailable', note: 'Open dated actions before the snapshot', tone: 'amber', drill: 'overdue'},
-    {label: 'Completion rate', value: visible.length ? percent(closed.length / visible.length, 0) : '—', note: `${count(closed.length)} closed of ${count(visible.length)}. Accepted is not complete.`, tone: 'teal'},
-    {label: 'Needs attention', value: count(visible.filter(needsAttention).length), note: 'See the leadership list', tone: 'amber', drill: 'attention'},
+    cards.open, cards.critical, cards.appetite, cards.pending, cards.overdue,
+    {label: 'Risk closure', value: visible.length ? percent(closed.length / visible.length, 0) : 'Unavailable', note: `${count(closed.length)} closed of ${count(visible.length)}. Accepted is not closed`, tone: 'teal', off: !visible.length, drill: 'closed'},
   ].map(kpiCard).join('');
+  byId('attentionAll').textContent = `Show all ${count(visible.filter(needsAttention).length)}`;
   const items = [
     ['noplan', 'Critical risks without a treatment plan', 'Assign a plan and an owner.'],
-    ['appetite', 'Risks above appetite', 'Review residual score and treatment.'],
+    ['appetite', 'Risks above appetite', 'Review the residual score and the treatment.'],
     ['overdue', 'Overdue treatments', 'Confirm the owner and the next date.'],
-    ['noowner', 'Risks without an owner', 'Assign a risk owner.'],
     ['blocked', 'Blocked treatments', 'Resolve the blocker or record the dependency.'],
+    ['noowner', 'Risks without an owner', 'Assign a risk owner.'],
     ['review', 'Acceptances due for review', 'Reassess. Do not renew automatically.'],
+    ['pending', 'Residual assessments pending', 'Assess likelihood and impact after controls.'],
   ];
-  byId('attentionList').innerHTML = items.map(([key, title, action]) => {
-    const amount = visible.filter(risk => { const previous = drill; drill = key; const ok = matchesDrill(risk); drill = previous; return ok; }).length;
-    return `<button type="button" data-drill="${key}"><b>${count(amount)}</b><div><strong>${title}</strong><span>${action}</span></div></button>`;
+  byId('attentionList').innerHTML = items.map(([key, name, action]) => {
+    const amount = visible.filter(risk => matchesDrill(risk, key)).length;
+    return `<button type="button" data-drill="${key}"><b>${count(amount)}</b><div><strong>${name}</strong><span>${action}</span></div></button>`;
   }).join('');
   const mode = byId('matrixMode').value;
-  const openVisible = visible.filter(isOpen);
-  byId('matrixPair').innerHTML = (mode === 'residual' ? '' : `<div class="panel"><h3>Inherent risk</h3>${matrixHtml('inherent', openVisible)}</div>`)
-    + (mode === 'inherent' ? '' : `<div class="panel"><h3>Residual risk</h3>${matrixHtml('residual', openVisible)}</div>`);
-  drawBarsOrEmpty('statusBars', STATUSES.map(status => ({label: status, value: visible.filter(risk => risk.status === status).length})));
-  byId('treatmentStats').innerHTML = `<p>On-time completion: <b>${datedClosed.length ? percent(onTime.length / datedClosed.length, 0) : 'Unavailable'}</b></p>
-    <p class="sub">${datedClosed.length ? `${count(onTime.length)} of ${count(datedClosed.length)} closed risks with both dates` : 'No closed risk has both a due date and a completion date.'}</p>
-    <p class="gap-top">Accepted risks: <b>${count(visible.filter(risk => risk.status === 'Accepted').length)}</b></p>`;
-  drawBarsOrEmpty('strategyBars', TREATMENTS.map(name => ({label: name, value: visible.filter(risk => risk.treatment === name).length, color: name === 'Accept' ? '#a05c12' : '#527bb2'})));
+  const pending = open.filter(residualPending).length;
+  const pendingNote = pending ? `${count(pending)} open risks are not shown. Their residual score was never assessed.` : 'Every open risk has an assessed residual score.';
+  byId('matrixPair').innerHTML = (mode === 'residual' ? '' : `<div class="panel"><h3>Inherent risk</h3>${matrixHtml('inherent', open)}<p class="foot">All ${count(open.length)} open risks.</p></div>`)
+    + (mode === 'inherent' ? '' : `<div class="panel"><h3>Residual risk</h3>${matrixHtml('residual', open)}<p class="foot">${pendingNote}</p></div>`);
+  drawBarsOrEmpty('statusBars', visible.length ? STATUSES.map(status => ({label: status, value: visible.filter(risk => risk.status === status).length})) : []);
+  byId('treatmentStats').innerHTML = `<table class="data-table"><tbody>
+    <tr><td><b>Completed remediation</b><div class="sub">Closed by Mitigate or Avoid, with a completion date</div></td><td class="num">${count(remediated.length)}</td></tr>
+    <tr><td><b>Completed on time</b><div class="sub">${datedClosed.length ? `Of ${count(datedClosed.length)} closed risks with both dates` : 'No closed risk has both dates'}</div></td><td class="num">${datedClosed.length ? count(onTime.length) : 'Unavailable'}</td></tr>
+    </tbody></table><p class="sub gap-top">Risks by treatment</p>`;
+  drawBarsOrEmpty('strategyBars', visible.length ? TREATMENTS.map(name => ({label: name, value: visible.filter(risk => risk.treatment === name).length, color: name === 'Accept' ? '#a05c12' : '#527bb2'})) : []);
   drawBarsOrEmpty('treatmentOwnerBars', countBy(open, 'treatment_owner'));
   drawBarsOrEmpty('overdueUnitBars', countBy(open.filter(isOverdue), 'business_unit'));
-  const upcoming = open.filter(risk => risk.status !== 'Accepted' && hasDueDate(risk)).sort((a, b) => a.due_date.localeCompare(b.due_date)).slice(0, 5);
-  byId('upcomingDeadlines').innerHTML = upcoming.length
-    ? '<p class="sub gap-top">Upcoming deadlines</p>' + upcoming.map(risk => `<p>${escapeHtml(risk.id)} · ${escapeHtml(risk.due_date)} · ${escapeHtml(risk.treatment_owner || 'No treatment owner')}</p>`).join('')
-    : '<p class="sub gap-top">Upcoming deadlines: no open treatment has a due date.</p>';
+  drawDeadlines('overdueList', open.filter(isOverdue), 'No open treatment is overdue.');
+  drawDeadlines('upcomingDeadlines', open.filter(isUpcoming), 'No open treatment has a later due date.');
   drawBarsOrEmpty('unitBars', countBy(open, 'business_unit'));
   drawBarsOrEmpty('ownerBars', countBy(open, 'owner'));
   drawBarsOrEmpty('categoryBars', countBy(visible, 'type'));
-  drawBarsOrEmpty('criticalUnitBars', countBy(open.filter(risk => levelOf(residualScore(risk)) === 'Critical'), 'business_unit'));
+  drawBarsOrEmpty('criticalUnitBars', countBy(open.filter(criticalResidual), 'business_unit'));
   const filters = [];
-  if (drill) filters.push('Drill-down: ' + drill);
+  if (drill) filters.push(drill.startsWith('cell:') ? `${title(drill.split(':')[1])} matrix cell, likelihood ${drill.split(':')[2]} and impact ${drill.split(':')[3]}` : DRILL_NAMES[drill]);
   if (byId('fOverdue').checked) filters.push('Overdue only');
   if (byId('fAppetite').checked) filters.push('Above appetite');
-  byId('activeFilters').textContent = filters.length ? 'Active filters: ' + filters.join(', ') : 'No drill-down filter.';
+  byId('activeFilters').textContent = filters.length ? 'Active filters: ' + filters.join(', ') : 'No selection from the cards, list, or matrix.';
   drawRegister(scopedRisks());
 }
 function drawRegister(visible) {
   const sorted = [...visible].sort((a, b) => {
     if (riskSort === 'id') return a.id.localeCompare(b.id);
     if (riskSort === 'due') return String(a.due_date || '9999').localeCompare(String(b.due_date || '9999'));
-    return residualScore(b) - residualScore(a) || a.id.localeCompare(b.id);
+    // Scores that were never assessed go last, because they are not confirmed.
+    return isAssessed(b) - isAssessed(a) || residualScore(b) - residualScore(a) || a.id.localeCompare(b.id);
   });
   const start = riskPage * RISK_PAGE_SIZE;
   const pageRows = sorted.slice(start, start + RISK_PAGE_SIZE);
   byId('registerCount').textContent = `${count(sorted.length)} of ${count(risks.length)} risks`;
   byId('registerRows').innerHTML = pageRows.map(risk => `<tr>
-    <td><button class="link-btn" data-open="${escapeHtml(risk.id)}">${escapeHtml(risk.id)}</button><div class="sub">${escapeHtml(risk.description)}</div></td>
+    <td><button class="link-btn" data-open="${escapeHtml(risk.id)}">${escapeHtml(risk.id)}</button>${risk.example ? ' <span class="tag">Demo</span>' : ''}<div class="sub">${escapeHtml(risk.description)}</div></td>
     <td>${escapeHtml(risk.asset)}</td><td>${escapeHtml(risk.business_unit)}</td><td>${escapeHtml(risk.owner || 'Not set')}</td>
-    <td class="num">${residualScore(risk)}${risk.residual_assessed ? '' : '<div class="sub">Copied</div>'}</td>
-    <td><span class="level ${levelOf(residualScore(risk)).toLowerCase()}">${levelOf(residualScore(risk))}</span></td>
+    <td class="num">${isAssessed(risk) ? residualScore(risk) : `<span class="sub">${residualScore(risk)}, unconfirmed</span>`}</td>
+    <td>${levelBadge(risk)}</td>
     <td>${escapeHtml(risk.treatment)}</td><td>${escapeHtml(risk.status)}</td>
-    <td class="${isOverdue(risk) ? 'risk' : ''}">${risk.due_date ? escapeHtml(risk.due_date) : '—'}</td>
+    <td class="date ${isOverdue(risk) ? 'risk' : ''}">${risk.due_date ? escapeHtml(risk.due_date) : '—'}</td>
     <td><button class="link-btn" data-edit="${escapeHtml(risk.id)}">Edit</button><button class="link-btn" data-delete="${escapeHtml(risk.id)}">Delete</button></td>
   </tr>`).join('') || '<tr><td colspan="10" style="text-align:center;padding:24px">No risks match these filters.</td></tr>';
   byId('registerPager').textContent = sorted.length ? `${start + 1}–${Math.min(start + RISK_PAGE_SIZE, sorted.length)} of ${sorted.length}` : '0 risks';
@@ -1239,8 +1404,20 @@ function openRiskForm(risk, id = null) {
   byId('riskForm').reset();
   byId('dialogTitle').textContent = id ? 'Edit ' + id : 'Add a risk';
   const fields = byId('riskForm').elements;
-  Object.entries(risk).forEach(([name, value]) => { if (fields[name]) fields[name].value = value ?? ''; });
+  Object.entries(risk).forEach(([name, value]) => {
+    if (fields[name] && name !== 'residual_assessed') fields[name].value = value ?? '';
+  });
+  fields.residual_assessed.checked = risk.residual_assessed === true;
+  drawDialogScore();
   byId('riskDialog').showModal();
+}
+function drawDialogScore() {
+  const fields = byId('riskForm').elements;
+  const inherent = fields.inherent_likelihood.value * fields.inherent_impact.value;
+  const residual = fields.residual_likelihood.value * fields.residual_impact.value;
+  const inherentText = inherent ? `${inherent}, ${levelOf(inherent)}` : 'not set';
+  const residualText = fields.residual_assessed.checked && residual ? `${residual}, ${levelOf(residual)}` : 'assessment pending';
+  byId('dialogScore').textContent = `Inherent: ${inherentText}. Residual: ${residualText}.`;
 }
 function showDrawer(id) {
   const risk = risks.find(item => item.id === id);
@@ -1253,11 +1430,11 @@ function showDrawer(id) {
     <p>Treatment: ${escapeHtml(risk.treatment || 'Not set')}</p>
     <p>Consequences: ${escapeHtml(risk.consequences || 'Not recorded')}</p>
     <p>Inherent: ${risk.inherent_likelihood} × ${risk.inherent_impact} = ${inherentScore(risk)}</p>
-    <p>Residual: ${risk.residual_likelihood} × ${risk.residual_impact} = ${residualScore(risk)}${risk.residual_assessed ? '' : ' (copied from the earlier score, not reassessed)'}</p>
+    <p>Residual: ${risk.residual_likelihood} × ${risk.residual_impact} = ${residualScore(risk)}${isAssessed(risk) ? '' : ' (not assessed, kept for reference only)'}</p>
     <p>Controls: ${escapeHtml(risk.controls || 'Not recorded')}</p>
     <p>Plan: ${escapeHtml(risk.plan || 'No plan')}</p>
     <p>Treatment owner: ${escapeHtml(risk.treatment_owner || 'Not set')}</p>
-    <p>Due: ${escapeHtml(risk.due_date || 'Not set')} · Status: ${escapeHtml(risk.status)}</p>
+    <p>Due: ${escapeHtml(risk.due_date || 'Not set')} · Completed: ${escapeHtml(risk.completed_date || 'Not set')} · Status: ${escapeHtml(risk.status)}</p>
     <p>Monitor: ${escapeHtml(risk.monitor || 'Not set')}</p>
     <p>Last review: ${escapeHtml(risk.last_review || 'Not set')} · Next review: ${escapeHtml(risk.next_review || 'Not set')}</p>
     <p>Acceptance: ${escapeHtml(risk.acceptance_rationale || 'Not recorded')} ${escapeHtml(risk.acceptance_approval || '')}</p>
@@ -1269,14 +1446,21 @@ function saveRiskForm() {
   ['inherent_likelihood', 'inherent_impact', 'residual_likelihood', 'residual_impact'].forEach(name => { values[name] = Number(values[name]); });
   values.business_unit = values.business_unit || 'Not set';
   values.treatment_owner = values.treatment_owner || values.owner;
-  if (!values.inherent_likelihood || !values.residual_likelihood) {
-    alert('Assess inherent and residual likelihood and impact before saving.');
+  values.residual_assessed = byId('riskForm').elements.residual_assessed.checked;
+  if (!values.inherent_likelihood || !values.inherent_impact) {
+    alert('Assess inherent likelihood and impact before saving.');
     return;
   }
-  values.residual_assessed = true;
+  if (values.residual_assessed && (!values.residual_likelihood || !values.residual_impact)) {
+    alert('Choose residual likelihood and impact, or clear the assessment box.');
+    return;
+  }
+  // Without an assessment, the inherent score is only a placeholder and stays marked as pending.
+  values.residual_likelihood = values.residual_likelihood || values.inherent_likelihood;
+  values.residual_impact = values.residual_impact || values.inherent_impact;
   values.likelihood = values.residual_likelihood;
   values.impact = values.residual_impact;
-  if (editingId) risks = risks.map(risk => risk.id === editingId ? {...risk, ...values, id: editingId} : risk);
+  if (editingId) risks = risks.map(risk => risk.id === editingId ? {...risk, ...values, id: editingId, edited: true} : risk);
   else risks = [...risks, {id: nextRiskId(), example: false, ...values}];
   byId('riskDialog').close();
   saveRisks();
@@ -1302,7 +1486,9 @@ function trackCve(cveId) {
 }
 function currentPage() {
   const raw = location.hash.slice(1) || 'overview';
-  return PAGE_ALIASES[raw] || raw;
+  const page = PAGE_ALIASES[raw] || raw;
+  const known = [...document.querySelectorAll('.page')].some(section => section.id === page);
+  return known ? page : 'overview';
 }
 function showCurrentView() {
   const page = currentPage();
@@ -1320,11 +1506,13 @@ function clearRiskFilters() {
   drawRiskPage();
 }
 
+byId('asOfDate').value = TODAY;
 prepareForm();
 drawOverview();
 drawActivity();
 drawYearsAndRecentKev();
 drawLandscape();
+drawQueueDefinitions();
 applyFilters();
 fillCapacityOptions();
 drawCapacity();
@@ -1339,6 +1527,7 @@ showCurrentView();
 byId('printBtn').onclick = () => window.print();
 byId('dayRange').onchange = drawActivity;
 byId('capacityK').onchange = drawCapacity;
+byId('capacityPopulation').onchange = () => { fillCapacityOptions(); drawCapacity(); };
 byId('vendorMode').onchange = drawVendors;
 byId('q').oninput = applyFilters;
 ['viewFilter', 'severityFilter', 'epssFilter', 'sortBy'].forEach(id => { byId(id).onchange = applyFilters; });
@@ -1347,6 +1536,8 @@ byId('exportBtn').onclick = exportCsv;
 byId('prevBtn').onclick = () => { page -= 1; drawQueue(); };
 byId('nextBtn').onclick = () => { page += 1; drawQueue(); };
 window.addEventListener('hashchange', showCurrentView);
+// The browser jumps to the address target after loading, so return to the top once.
+window.addEventListener('load', () => setTimeout(() => window.scrollTo(0, 0), 0));
 byId('cveRows').addEventListener('click', event => {
   const button = event.target.closest('button');
   if (button && button.dataset.track) trackCve(button.dataset.track);
@@ -1354,7 +1545,7 @@ byId('cveRows').addEventListener('click', event => {
 byId('risk-management').addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.dataset.action === 'add') openRiskForm({type: 'Technical/IT', status: STATUSES[0], treatment: 'Mitigate', monitor: 'Not set', inherent_likelihood: 3, inherent_impact: 3, residual_likelihood: 3, residual_impact: 3});
+  if (button.dataset.action === 'add') openRiskForm({type: 'Technical/IT', status: STATUSES[0], treatment: 'Mitigate', monitor: 'Not set', inherent_likelihood: 3, inherent_impact: 3, residual_likelihood: '', residual_impact: ''});
   if (button.dataset.drill) { drill = button.dataset.drill; riskPage = 0; location.hash = '#risk-management'; drawRiskPage(); byId('register').scrollIntoView(); }
   if (button.dataset.cell) { drill = 'cell:' + button.dataset.cell; riskPage = 0; drawRiskPage(); }
   if (button.dataset.open) showDrawer(button.dataset.open);
@@ -1369,6 +1560,15 @@ byId('riskDrawer').addEventListener('click', event => {
 ['riskSearch', 'fUnit', 'fOwner', 'fLevel', 'fStatus', 'fTreatment', 'fOverdue', 'fAppetite', 'matrixMode'].forEach(id => {
   byId(id).addEventListener(id === 'riskSearch' ? 'input' : 'change', () => { riskPage = 0; drawRiskPage(); });
 });
+['asOfDate', 'appetiteScore'].forEach(id => {
+  byId(id).addEventListener('change', () => { riskPage = 0; drawRiskPage(); drawOrgOverview(); });
+});
+byId('riskForm').addEventListener('change', event => {
+  // Choosing a residual score is an assessment. The box can still be cleared.
+  if (['residual_likelihood', 'residual_impact'].includes(event.target.name)) byId('riskForm').elements.residual_assessed.checked = true;
+  drawDialogScore();
+});
+byId('resetDemo').onclick = restoreDemo;
 byId('clearRiskFilters').onclick = clearRiskFilters;
 byId('riskPrev').onclick = () => { riskPage -= 1; drawRiskPage(); };
 byId('riskNext').onclick = () => { riskPage += 1; drawRiskPage(); };
@@ -1383,8 +1583,10 @@ byId('riskForm').onsubmit = event => { event.preventDefault(); saveRiskForm(); }
 byId('cancelRisk').onclick = () => byId('riskDialog').close();
 byId('closeDrawer').onclick = () => byId('riskDrawer').close();
 byId('exportRisks').onclick = () => {
-  const columns = ['id', 'description', 'asset', 'business_unit', 'type', 'owner', 'inherent_likelihood', 'inherent_impact', 'residual_likelihood', 'residual_impact', 'treatment', 'status', 'treatment_owner', 'due_date', 'last_review', 'next_review', 'cve_id', 'plan'];
-  downloadCsv('risk_register.csv', [...columns, 'residual_score', 'level'], risks.map(risk => [...columns.map(name => risk[name]), residualScore(risk), levelOf(residualScore(risk))]));
+  const columns = ['id', 'example', 'description', 'asset', 'business_unit', 'type', 'owner', 'treatment_owner', 'cve_id', 'inherent_likelihood', 'inherent_impact', 'residual_likelihood', 'residual_impact', 'residual_assessed', 'controls', 'consequences', 'treatment', 'plan', 'status', 'due_date', 'completed_date', 'last_review', 'next_review', 'monitor', 'acceptance_rationale', 'acceptance_approval'];
+  const header = [...columns, 'inherent_score', 'residual_score', 'residual_level', 'operational_date'];
+  const rows = risks.map(risk => [...columns.map(name => risk[name]), inherentScore(risk), isAssessed(risk) ? residualScore(risk) : '', residualLevel(risk), operationalDate()]);
+  downloadCsv('risk_register.csv', header, rows);
 };
 </script>
 </body>

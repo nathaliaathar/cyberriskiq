@@ -18,6 +18,20 @@ from src.config import CISA_KEV_CATALOG, CVE_CORPUS, CVE_ENRICHED, REPORTS_DIR
 
 TEMPLATE_PATH = DASHBOARD_DIR / "template.html"
 OUTPUT_PATH = DASHBOARD_DIR / "CyberRiskIQ_dashboard.html"
+# GitHub Pages serves index.html from the project root. The old root address redirects to it.
+PAGES_PATH = PROJECT_DIR / "index.html"
+OLD_LINK_PATH = PROJECT_DIR / "CyberRiskIQ_dashboard.html"
+REDIRECT_PAGE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CyberRiskIQ</title>
+<meta http-equiv="refresh" content="1; url=index.html">
+<script>location.replace('index.html' + location.hash);</script>
+</head>
+<body><p>The dashboard moved to <a href="index.html">index.html</a>.</p></body>
+</html>
+"""
 DATA_PLACEHOLDER = "__DASHBOARD_DATA__"
 
 # Business assumptions, identical to notebooks/01-EDA.ipynb
@@ -33,6 +47,7 @@ RECENT_DAYS = 90
 # They screen public CVEs. They do not measure business impact or company exposure.
 EPSS_BANDS = [-0.001, 0.01, 0.04, 0.10, 0.50, 1.0]
 KEV_LIKELIHOOD = 5
+CRITICAL_ZONE_SCORE = 15
 SEVERITY_IMPACT = {"NONE": 1, "LOW": 2, "MEDIUM": 3, "HIGH": 4, "CRITICAL": 5}
 PERIOD_YEARS = [1987, 2014, 2019, 2022, 2024, 2026]
 PERIOD_LABELS = ["1988-2014", "2015-2019", "2020-2022", "2023-2024", "2025-2026"]
@@ -81,6 +96,9 @@ def add_risk_scales(df):
     df["likelihood"] = pd.cut(df["epss_score"], bins=EPSS_BANDS, labels=[1, 2, 3, 4, 5]).astype(float)
     df.loc[df["is_kev"], "likelihood"] = KEV_LIKELIHOOD
     df["impact"] = df["base_severity"].map(SEVERITY_IMPACT)
+    # The Screening Queue uses the matrix as a zone. The product is not a ranking score.
+    in_critical_zone = df["likelihood"] * df["impact"] >= CRITICAL_ZONE_SCORE
+    df["in_screening_queue"] = df["is_kev"] | in_critical_zone
     period = pd.cut(df["published"].dt.year, bins=PERIOD_YEARS, labels=PERIOD_LABELS)
     df["period"] = period.astype(str)
     return df
@@ -125,6 +143,7 @@ def build_overview(df):
         "high_epss": int(df["is_high_epss"].sum()),
         "watchlist": int(df["in_watchlist"].sum()),
         "investigation_list": int((df["is_kev"] | df["is_high_epss"]).sum()),
+        "screening_queue": int(df["in_screening_queue"].sum()),
         "missing_epss": int(df["epss_score"].isna().sum()),
         "kev_ransomware": int(kev_ransomware_count(df)),
         "kev_below_high": int((df["is_kev"] & ~df["is_high_critical"]).sum()),
@@ -247,8 +266,9 @@ def first_cpe_product(cpe_list):
 
 def build_queue(df, kev):
     # Title: Build the investigation queue rows
-    # Explanation: Include every KEV CVE and every CVE with EPSS of at least 10%.
-    selected = df.loc[df["is_kev"] | df["is_high_epss"]]
+    # Explanation: Include every CVE in the Investigation List or the Screening Queue.
+    in_investigation_list = df["is_kev"] | df["is_high_epss"]
+    selected = df.loc[in_investigation_list | df["in_screening_queue"]]
     kev_columns = [
         "cve_id",
         "vendorProject",
@@ -285,6 +305,7 @@ def build_queue(df, kev):
             int(row.impact),
             row.period,
             row.attack_vector,
+            int(row.in_screening_queue),
         ])
     return rows
 
@@ -296,13 +317,12 @@ def build_model_results():
         return pd.read_csv(REPORTS_DIR / name).to_dict(orient="records")
 
     return {
-        "test": read_report("prioritization_comparison.csv"),
-        "test_capacity": read_report("prioritization_capacity.csv"),
+        "test": read_report("historical_test_comparison.csv"),
+        "test_capacity": read_report("historical_test_capacity.csv"),
         "capacity": read_report("investigation_queue_comparison.csv"),
         "ablation": read_report("feature_ablation_results.csv"),
         "cohorts": read_report("cohort_analysis.csv"),
         "permutation": read_report("permutation_importance.csv")[:10],
-        "validation": read_report("phase2_model_comparison.csv"),
     }
 
 
@@ -330,7 +350,11 @@ def validate(df, kev, data):
     check(matrix_total == overview["with_epss"], "matrix adds up to CVEs with EPSS")
     check(watchlist_rows == overview["watchlist"], "queue contains the full watchlist")
     check(kev_rows == overview["kev"], "queue contains every KEV CVE")
-    check(len(data["queue"]) == overview["investigation_list"], "queue contains the investigation list")
+    investigation_rows = sum(1 for row in data["queue"] if row[7] != "" or row[3] >= EPSS_HIGH_THRESHOLD)
+    screening_ids = {row[0] for row in data["queue"] if row[15] == 1}
+    saved_screening = pd.read_csv(REPORTS_DIR / "risk_attention_queue.csv", usecols=["cve_id"])
+    check(investigation_rows == overview["investigation_list"], "queue contains the investigation list")
+    check(screening_ids == set(saved_screening["cve_id"]), "screening queue matches notebook 04")
     check(overview["watchlist"] <= overview["investigation_list"], "watchlist sits inside the investigation list")
 
     risk_total = sum(row[5] for row in data["risk_counts"])
@@ -373,8 +397,11 @@ def main():
 
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     check(template.count(DATA_PLACEHOLDER) == 1, "template has one data placeholder")
-    OUTPUT_PATH.write_text(template.replace(DATA_PLACEHOLDER, data_json), encoding="utf-8")
-    print("Saved:", OUTPUT_PATH)
+    page = template.replace(DATA_PLACEHOLDER, data_json)
+    OUTPUT_PATH.write_text(page, encoding="utf-8")
+    PAGES_PATH.write_text(page, encoding="utf-8")
+    OLD_LINK_PATH.write_text(REDIRECT_PAGE, encoding="utf-8")
+    print("Saved:", OUTPUT_PATH.relative_to(PROJECT_DIR), "and", PAGES_PATH.relative_to(PROJECT_DIR))
     print("Size (MB):", round(OUTPUT_PATH.stat().st_size / 1_000_000, 2))
 
 

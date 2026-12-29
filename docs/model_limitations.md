@@ -42,6 +42,6 @@ These limits apply to the Phase 2 forest and the Phase 3 robustness study.
 ## Business limits
 
 - Public intelligence does not measure asset presence, exposure, or business impact.
-- Beating CVSS is not enough to replace EPSS.
+- Beating CVSS is not enough to replace EPSS. No operational gain over EPSS was demonstrated, so the model score does not enter any queue.
 - A high-scoring non-KEV CVE may still deserve review.
 - This phase does not produce a company-specific patch order.
