@@ -224,28 +224,31 @@ Why it matters: this is the analytical core of the prioritization question.
 
 ## Dashboard populations
 
-The dashboard uses two populations. They are never added together.
+The dashboard keeps public CVE counts and the risk register apart. The queues overlap and are never added together.
 
 | Population | Definition | Where it appears |
 |---|---|---|
 | Scored CVEs | One unique CVE in the enriched snapshot. | Executive overview, landscape, vendors, data quality. |
-| Investigation list | KEV, or EPSS of at least 10%. Missing EPSS is excluded unless the CVE is in KEV. | Investigation queue, "Investigation list" filter. |
-| Watchlist | KEV, or High/Critical severity with EPSS of at least 10%. | Watchlist KPI, default queue filter, and the `in_watchlist` export flag. |
-| Risk register | Records stored in the browser. The four starting records are examples. | Organizational risk cards and the risk management page. |
+| Watchlist, 14,303 CVEs | KEV, or High/Critical severity with EPSS of at least 10%. | Watchlist KPI, default queue filter, and the `in_watchlist` export flag. |
+| Investigation List, 18,335 CVEs | KEV, or EPSS of at least 10%. Missing EPSS is excluded unless the CVE is in KEV. | Queue filter and the `in_investigation_list` export flag. |
+| Screening Queue, 18,176 CVEs | KEV, or the Critical zone of the public likelihood and impact matrix in notebook 04. | Queue filter and the `in_screening_queue` export flag. |
+| Risk register | Records stored in the browser. The starting records are synthetic. | Organizational risk cards and the risk management page. |
 
-The watchlist definition is the same in the KPI, the default queue, and the export. The investigation list is wider so lower-severity CVEs with high EPSS stay reviewable. Policy details are in `docs/risk_policies.md`.
+The Watchlist sits inside both other queues. The Investigation List and the Screening Queue share 14,997 CVEs. The Investigation List adds 3,338 lower-severity CVEs with high EPSS. The Screening Queue adds 3,179 Critical CVEs with EPSS above 4% and below 10%. All thresholds are project assumptions. Policy details are in `docs/risk_policies.md`.
 
 Register KPIs use only register records:
 
 | KPI | Calculation | Exclusions |
 |---|---|---|
 | Open risks | Status is not Closed. | None. Accepted stays open. |
-| Critical residual risks | Open, and residual likelihood × residual impact is 15 or more. | Closed risks. |
-| Above risk appetite | Same line as Critical residual. Appetite is a project rule, not a universal standard. | Closed risks. |
-| Overdue treatments | Open, not Accepted, due date before the snapshot. | Records without a due date. If the dated denominator is zero, the KPI is Unavailable. |
-| Treatment completion rate | Closed records / records in scope. | Accepted is not completed remediation. |
+| Critical residual risks | Open, assessed, and residual likelihood × residual impact is 15 or more. | Closed risks and risks without an assessed residual score. |
+| Above risk appetite | Open, assessed, and residual score at or above the selected threshold. The default is 15. | Same as above. |
+| Residual assessment pending | Open risks whose residual score was never assessed / all open risks. | Closed risks. |
+| Overdue treatments | Open, not Accepted, due date before the operational date. | Records without a due date. If the dated denominator is zero, the KPI is Unavailable. |
+| Risk closure | Closed records / records in scope. | Accepted is not closed. |
+| Completed remediation | Closed, treated by Mitigate or Avoid, with a completion date. | Transferred or accepted risks. |
 | On-time completion | Closed records with completion date on or before the due date / closed records that have both dates. | Records missing either date. Unavailable when the denominator is zero. |
-| Needs attention | Critical residual without a plan, above appetite, overdue, no owner, blocked, or an acceptance due for review. | Closed risks. |
+| Needs attention | Critical residual without a plan, above appetite, overdue, no owner, blocked, an acceptance due for review, or a pending residual assessment. | Closed risks. |
 
 Historical EPSS changes, CVSS revisions, and watchlist additions or removals are not calculated. This snapshot has no second dated extract.
 
