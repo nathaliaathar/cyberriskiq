@@ -85,7 +85,7 @@ The CVSS-only and CVSS-with-CWE sets were checked. They share folds and settings
 |---|---|---|---|---|---|---|
 | 24 | The README read as an execution log. | `README.md` | A hiring manager could not find the answer quickly. | High | Rewrite around the decision, evidence, and recommendation. | Link and image test. |
 | 25 | `environment.yml` was empty and `requirements.txt` had only minimum versions. | Root | Results could not be reproduced exactly. | Medium | Record the installed versions that produced the results. | Compared with the environment. |
-| 26 | `LICENSE` is empty. | Root | Reuse terms are undefined. | Medium | Owner decision. No license was assigned. | Flagged in README and status. |
+| 26 | `LICENSE` is empty. | Root | Reuse terms are undefined. | Medium | The owner chose all rights reserved. | `LICENSE` and README agree. |
 | 27 | `index.html` was copied by hand. | Root, builder | The live page could differ from the canonical build. | High | The builder writes both. The old root address redirects. | Byte comparison test. |
 | 28 | The dashboard backup and a pointer notebook were kept. Status and plan were stale. | `dashboard/`, `notebooks/02-model.ipynb`, root | Clutter and mixed signals. | Low | Remove the two files. Git history keeps them. Update both documents. | Repository listing. |
 | 29 | `reports/images/` holds eight older chart copies that nothing references. | `reports/images/` | Duplicate figures. | Low | Kept and listed for the owner to decide. | Reference search. |
@@ -100,8 +100,8 @@ No API key, password, token, or private key pattern was found in code, documents
 | Status | Issues |
 |---|---|
 | Corrected and tested | 1-8, 10-22, 24, 25, 27 |
-| Corrected, checked by reading | 9, 23, 28 |
-| Waiting for the owner | 26 (license), 29 (duplicate images) |
+| Corrected, checked by reading | 9, 23, 26, 28 |
+| Waiting for the owner | 29 (duplicate images) |
 | Accepted as is | 30 (local paths in notebook outputs) |
 
 Final test run: 45 executed, 45 passed, 0 failed, 0 skipped. Browser tests ran in Google Chrome at 390, 768, and 1440 pixels.

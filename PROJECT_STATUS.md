@@ -40,7 +40,6 @@ Review CISA KEV first, then CVEs with an EPSS of at least 10%. Use CVSS as conte
 
 ## Owner decisions
 
-- Choose a software license. `LICENSE` is empty
 - Decide whether to delete the unused copies in `reports/images/`
 
 ## Optional enhancements

@@ -14,6 +14,7 @@ No model was retrained. Notebooks and earlier reports are unchanged.
 - Residual Assessment Pending KPI
 - Twelve synthetic demo risks and a restore button that keeps user records
 - Audit report and decision record
+- License notice: all rights reserved, chosen by the owner
 
 ### Changed
 

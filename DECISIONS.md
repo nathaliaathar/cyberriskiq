@@ -10,9 +10,9 @@
 | Use an EPSS threshold of 10% | It is a common starting point and keeps the queue reviewable. It is an assumption | Present it as a standard |
 | Use an operational date for the risk register | A snapshot date would freeze every deadline | Compare due dates with the data snapshot |
 | Leave unassessed residual scores out of residual KPIs | A copied score is not an assessment | Count them as confirmed |
+| Reserve all rights on the code | The owner chose to allow viewing and evaluation only | MIT or Apache 2.0 |
 | Deliver one offline HTML file | It opens anywhere and needs no server | A web framework and a database |
 
 ## Waiting for the project owner
 
-- **Software license.** `LICENSE` is empty. Without a license, others have no clear permission to reuse the code. The dataset license does not cover the code.
 - **`reports/images/`.** Eight older chart copies that nothing references. They can be deleted.

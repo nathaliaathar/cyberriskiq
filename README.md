@@ -200,7 +200,7 @@ python -m pytest tests
 python scripts/capture_screenshots.py
 ```
 
-**Licensing.** The Kaggle dataset is published under Apache 2.0. No license has been chosen for the code in this repository yet.
+**Licensing.** All rights reserved. The code and documents can be viewed and evaluated, but not reused without permission. See [LICENSE](LICENSE). The Kaggle dataset keeps its own license, Apache 2.0.
 
 ## Future Work
 
