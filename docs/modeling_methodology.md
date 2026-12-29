@@ -110,12 +110,17 @@ On the test set of 83,298 CVEs with 374 KEV CVEs:
 
 | Strategy | Average Precision | Recall@1000 | KEV captured in top 1,000 |
 |---|---:|---:|---:|
-| Constant prevalence | 0.00449 | 0.00000 | 0 |
+| Constant prevalence | 0.00449 | Not applicable | Not applicable |
 | CVSS only | 0.01230 | 0.00535 | 2 |
-| Random forest | 0.19882 | 0.36364 | 136 |
+| Technical random forest, from Phase 3 | 0.05495 | 0.24064 | 90 |
+| Full random forest | 0.19882 | 0.36364 | 136 |
 | Current EPSS, descriptive only | 0.37283 | 0.57487 | 215 |
 
-The forest ranks KEV CVEs better than CVSS. It does not beat current EPSS. Age and publication year lead the forest importance, which fits a retrospective snapshot: older CVEs have had more time to enter KEV.
+A random queue of 1,000 would be expected to contain 4.49 KEV CVEs, which is 1,000 × prevalence. The constant-prevalence ranking has only tied scores. The deterministic tie-break orders them by CVE ID, which is not a random queue, so no capture is reported for it.
+
+The table is saved in `reports/historical_test_comparison.csv` and `reports/historical_test_capacity.csv`. `scripts/export_historical_test.py` rebuilds both from the saved models. The technical forest was trained on 333,191 development rows with tuned settings, and the full forest on 249,893 training rows. The difference between those two rows is therefore not a clean ablation.
+
+The forests rank KEV CVEs better than CVSS. They do not beat current EPSS. Age and publication year lead the forest importance, which fits a retrospective snapshot: older CVEs have had more time to enter KEV.
 
 ## Validation baselines from the first executed pass
 
@@ -123,7 +128,7 @@ These numbers come from `notebooks/02-Classification.ipynb` on the validation se
 
 | Strategy | Average Precision | ROC-AUC | Recall@1000 | KEV captured in top 1,000 |
 |---|---:|---:|---:|---:|
-| Constant prevalence | 0.00449 | 0.500 | 0.00267 | 1 |
+| Constant prevalence, tied scores ordered by CVE ID | 0.00449 | 0.500 | 0.00267 | 1 |
 | CVSS only | 0.01135 | 0.745 | 0.00000 | 0 |
 | Exploitability within version | 0.00627 | 0.562 | 0.03743 | 14 |
 | Current EPSS, descriptive only | 0.35260 | 0.945 | 0.51872 | 194 |

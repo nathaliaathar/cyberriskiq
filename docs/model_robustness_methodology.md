@@ -73,7 +73,7 @@ Top CWE flags are chosen inside each fold's training rows.
 | D CVSS | 0.01773 | 0.00211 | 0.81193 | 0.09024 |
 | B temporal | 0.01675 | 0.00461 | 0.68545 | 0.06953 |
 
-The full model ranks best. Temporal features alone do not reproduce that ranking. Technical features alone remain well above CVSS-only and temporal-only. CWE features raise mean Average Precision from 0.01773 to 0.04710.
+The full model ranks best, and its result depends heavily on temporal context. Temporal features alone do not reproduce that ranking. The gap between Models A and C is not purely temporal, because Model C removes age and year and also adds the exploitability and impact subscores. Technical features alone remain well above CVSS-only and temporal-only. Models D and E share folds and settings and differ only in 17 weakness fields, so the gain from 0.01773 to 0.04710 can be attributed to CWE.
 
 The full model is less stable across folds than the technical model. Cross-validation on this retrospective snapshot does not establish future predictive performance.
 
@@ -93,7 +93,7 @@ The full model's advantage is largest in older cohorts. Both models are weaker o
 
 ## Importance and errors
 
-On a held-out development split, permutation importance is led by age, CWE count, and publication year. Shuffling age and year together drops Average Precision from 0.17105 to a mean drop of 0.15431.
+On a held-out development split, permutation importance is led by age, CWE count, and publication year. The split holds 66,639 CVEs. Shuffling age and year together lowers Average Precision by 0.15431 on average, from a baseline of 0.17105. This analysis explains the full model, not the retained technical model.
 
 SHAP on a 400-row sample also ranks age, CWE count, and year first. These values describe the fitted forest. They are not causal effects.
 
@@ -120,7 +120,7 @@ Removing temporal features reduces queue capture, but the technical queue still 
 
 ## Selected model
 
-The retained Phase 3 model is the technical random forest, Model C, with the small tuned settings that did not use class weight. It is retained because the research question is technical signal, the full model's advantage depends on time and older cohorts, and the technical model remains useful against CVSS.
+The retained Phase 3 model is the technical random forest, Model C, with the small tuned settings that did not use class weight. It is retained as a research benchmark because the question is about technical signal, the full model's advantage depends heavily on temporal context and older cohorts, and the technical model ranks better than CVSS. This is not a claim that it generalizes better. It is not used to prioritize work.
 
 The historical test benchmark for that technical model is Average Precision 0.05495 and 90 KEV CVEs in the top 1,000. This is not an untouched holdout.
 
